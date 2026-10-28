@@ -1,3 +1,4 @@
+import type { Genre } from "./enum/Genre";
 import type { Completude } from "./enum/Completude";
 import type { Condition } from "./enum/Condition";
 
@@ -10,9 +11,10 @@ export class JeuVideo{
     private complet: Completude;
     private condition: Condition;
     private description: string;
+    private genre: Genre;
     private deleted: boolean = false;
 
-    public constructor(id: number, titre: string, plateforme: string, langue: string, complet: Completude, condition: Condition, description: string) {
+    public constructor(id: number, titre: string, plateforme: string, langue: string, complet: Completude, condition: Condition, description: string, genre: Genre) {
         this._id = id;
         this.titre = titre;
         this.plateforme = plateforme;
@@ -20,6 +22,7 @@ export class JeuVideo{
         this.complet = complet;
         this.condition = condition;
         this.description = description;
+        this.genre = genre;
     }
 
     public get id(): number {
@@ -56,6 +59,10 @@ export class JeuVideo{
 
     public isDeleted(): boolean {
         return this.deleted;
+    }
+
+    public getGenre(): Genre {
+        return this.genre;
     }
 
 }

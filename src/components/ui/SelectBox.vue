@@ -40,9 +40,14 @@ const id = useId()
   display: flex;
   flex-direction: column;
   gap: 4px;
+  padding: 8px;
+  background-color: var(--color-background-subtle);
+
 }
 select {
-  padding: 6px 8px;
-  border-radius: 4px;
+  padding: 10px 8px;
+  border-radius: 50px;
+  border: 1px solid var(--color-border);
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
 }
 </style>
