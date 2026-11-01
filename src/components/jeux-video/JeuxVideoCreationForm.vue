@@ -2,11 +2,11 @@
     <form class = "jv-form" @submit.prevent="submitForm">
         <div class="form-group">
             <label for="titre">Titre</label>
-            <input type="text" id="titre" v-model="jeuxVideo.titre" required />
+            <input type="text" id="titre" v-model="jeuxVideoForm.titre" required />
         </div>
         <div class="form-group">
             <SelectBox
-                v-model="jeuxVideo.plateforme"
+                v-model="jeuxVideoForm.plateforme"
                 :options="Object.values(Console).map(p => ({ label: p, value: p }))"
                 label="Plateforme"
                 placeholder="Sélectionnez une plateforme"
@@ -14,7 +14,7 @@
         </div>
         <div class="form-group">
             <SelectBox
-                v-model="jeuxVideo.genre"
+                v-model="jeuxVideoForm.genre"
                 :options="Object.values(Genre).map(p => ({ label: p, value: p }))"
                 label="Genre"
                 placeholder="Sélectionnez un genre"
@@ -23,7 +23,7 @@
         <div class="form-group">
             <label for="Completude">Complet</label>
             <PushButtonList
-                v-model="jeuxVideo.complet"
+                v-model="jeuxVideoForm.complet"
                 :buttons="Object.values(Completude)"
                 label="Completude"
             />
@@ -31,7 +31,7 @@
         <div class="form-group">
             <label for="Condition">Condition</label>
             <PushButtonList
-                v-model="jeuxVideo.condition"
+                v-model="jeuxVideoForm.condition"
                 :buttons="Object.values(Condition)" 
                 label="Condition"
             />
@@ -39,7 +39,7 @@
         <div class="form-group">
             <label for="langue">Langue</label>
             <PushButtonList
-                v-model="jeuxVideo.langue"
+                v-model="jeuxVideoForm.langue"
                 :buttons="['Français', 'Anglais', 'Autre']" 
                 label="Langue"
             />
@@ -62,6 +62,8 @@ import { reactive, ref } from 'vue'
 import SelectBox from '../ui/SelectBox.vue'
 import { Console } from '@/model/enum/Console'
 import PushButtonList from '../ui/PushButtonList.vue'
+import { useJeuVideoStore } from '@/stores/jeuVideoStore.ts'
+import { JeuVideo } from '@/model/JeuVideo.ts'
 
 
 interface JeuxVideoFormData {
@@ -74,7 +76,7 @@ interface JeuxVideoFormData {
   genre: Genre
 }
 
-const jeuxVideo = reactive<JeuxVideoFormData>({
+const jeuxVideoForm = reactive<JeuxVideoFormData>({
   titre: '',
   plateforme: '',
   langue: '',
@@ -85,23 +87,47 @@ const jeuxVideo = reactive<JeuxVideoFormData>({
 })
 
 const submitting = ref(false);
+const { saveGame } = useJeuVideoStore()
 
 function validateForm(): boolean {
   // Logique de validation du formulaire
+  if(!jeuxVideoForm.titre || !jeuxVideoForm.plateforme || !jeuxVideoForm.langue) {
+    return false
+  }
   // Retourne true si le formulaire est valide, sinon false
   return true
 }
 
 
-
 function submitForm() {
   if (validateForm()) {
     // Logique pour soumettre le formulaire
-    console.log('Form data:', jeuxVideo)
+    const jeuxVideo = new JeuVideo(
+      Date.now(), // Utilisation de l'horodatage comme identifiant unique
+      jeuxVideoForm.titre,
+      jeuxVideoForm.plateforme,
+      jeuxVideoForm.langue,
+      jeuxVideoForm.complet,
+      jeuxVideoForm.condition,
+      jeuxVideoForm.description,
+      jeuxVideoForm.genre
+    );
+    saveGame(jeuxVideo);
+    console.log('Form data:', jeuxVideoForm)
+    resetForm();
   } else {
     console.log('Form is invalid')
   }
-  console.log('Form submitted');
+}
+
+function resetForm() {
+  jeuxVideoForm.titre = '';
+  jeuxVideoForm.plateforme = '';
+  jeuxVideoForm.langue = '';
+  jeuxVideoForm.complet = Completude.COMPLET;
+  jeuxVideoForm.condition = Condition.COMME_NEUF;
+  jeuxVideoForm.description = '';
+  jeuxVideoForm.genre = Genre.AUTRE;
 }
 
 </script>

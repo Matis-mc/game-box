@@ -2,6 +2,7 @@
     <button 
     :class="['push-btn', { 'push-btn--active': active }]" 
     :aria-pressed="active"
+    type="button"
     @click="emit('click', $event)">
     {{ label }}
     </button>

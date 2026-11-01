@@ -1,15 +1,17 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
-import PushButton from '@/components/ui/PushButton.vue'
 import PushButtonList from '@/components/ui/PushButtonList.vue'
 import SelectBox from '@/components/ui/SelectBox.vue'
-import { ref } from 'vue'
+import { h, ref } from 'vue'
 import SearchBar from '@/components/ui/SearchBar.vue'
 import JeuxVideoCreationForm from '@/components/jeux-video/JeuxVideoCreationForm.vue'
+import JeuxVideoList from '@/components/jeux-video/JeuxVideoList.vue'
 
 const auth = useAuthStore()
 const router = useRouter()
+
+const isEditing = ref(false)
 
 async function logout() {
   auth.logout()
@@ -29,7 +31,18 @@ const searchQuery = ref('');
 <template>
   <main class="page">
     
-    <JeuxVideoCreationForm />
+    <h1>Bienvenue sur GameBox</h1>
+
+    <div v-if="isEditing">
+      <JeuxVideoCreationForm />
+    </div>
+
+    <JeuxVideoList/>
+
+    <button @click="isEditing = !isEditing">
+      {{ isEditing ? 'Annuler' : 'Ajouter un jeu vidéo' }}
+    </button>
+
 
     <div v-if="false">
       <p>Cette page n'est visible que si un identifiant est présent dans le localStorage.</p>

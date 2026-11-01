@@ -4,17 +4,18 @@ import type { Condition } from "./enum/Condition";
 
 export class JeuVideo{
 
-    private _id: number;
-    private titre: string;
-    private plateforme: string;
-    private langue: string;
-    private complet: Completude;
-    private condition: Condition;
-    private description: string;
-    private genre: Genre;
-    private deleted: boolean = false;
+    _id!: number;
+    titre: string;
+    plateforme: string;
+    langue: string;
+    complet: Completude;
+    condition: Condition;
+    description: string;
+    genre: Genre;
+    deleted: boolean = false;
+    sync: boolean = false; // Indique si le jeu a été synchronisé avec le serveur
 
-    public constructor(id: number, titre: string, plateforme: string, langue: string, complet: Completude, condition: Condition, description: string, genre: Genre) {
+    public constructor(id: number, titre: string, plateforme: string, langue: string, complet: Completude, condition: Condition, description: string, genre: Genre, sync: boolean = false) {
         this._id = id;
         this.titre = titre;
         this.plateforme = plateforme;
@@ -23,6 +24,7 @@ export class JeuVideo{
         this.condition = condition;
         this.description = description;
         this.genre = genre;
+        this.sync = sync;
     }
 
     public get id(): number {
@@ -63,6 +65,14 @@ export class JeuVideo{
 
     public getGenre(): Genre {
         return this.genre;
+    }
+
+    public isSync(): boolean {
+        return this.sync;
+    }
+
+    public setSync(sync: boolean): void {
+        this.sync = sync;
     }
 
 }
