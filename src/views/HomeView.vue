@@ -7,6 +7,7 @@ import { h, ref } from 'vue'
 import SearchBar from '@/components/ui/SearchBar.vue'
 import JeuxVideoCreationForm from '@/components/jeux-video/JeuxVideoCreationForm.vue'
 import JeuxVideoList from '@/components/jeux-video/JeuxVideoList.vue'
+import SearchJeuxVideo from '@/components/jeux-video/SearchJeuxVideo.vue'
 
 const auth = useAuthStore()
 const router = useRouter()
@@ -32,6 +33,19 @@ const searchQuery = ref('');
   <main class="page">
     
     <h1>Bienvenue sur GameBox</h1>
+
+    <SearchJeuxVideo/>
+
+    <Teleport to="body">
+      <Transition name="modal">
+        <div v-if="isEditing" class="overlay">
+          <div class="popin">
+            <JeuxVideoCreationForm />
+            <button @click="isEditing = false">Fermer</button>
+          </div>
+        </div>
+      </Transition>
+    </Teleport>
 
     <div v-if="isEditing">
       <JeuxVideoCreationForm />
@@ -66,3 +80,28 @@ const searchQuery = ref('');
     </div>
   </main>
 </template>
+<style scoped>
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px); /* Safari */
+}
+
+.popin {
+  position: relative;
+  width: min(90vw, 480px);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+</style>
