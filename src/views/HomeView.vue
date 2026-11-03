@@ -53,7 +53,7 @@ const searchQuery = ref('');
 
     <JeuxVideoList/>
 
-    <button @click="isEditing = !isEditing">
+    <button class="btn-editing" @click="isEditing = !isEditing">
       {{ isEditing ? 'Annuler' : 'Ajouter un jeu vidéo' }}
     </button>
 
@@ -103,5 +103,17 @@ const searchQuery = ref('');
   background: #fff;
   border-radius: 12px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.btn-editing {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 10px 20px;
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
 }
 </style>

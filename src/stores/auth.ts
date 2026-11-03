@@ -33,7 +33,14 @@ export const useAuthStore = defineStore('auth', () => {
 
   /** Contrat attendu : POST /auth/login { username, password } -> { id, username } */
   async function login(username: string, password: string) {
-    user.value = await httpService.loginUser(username, password)
+    user.value = await httpService.loginUser(username, password).then((response) => {
+      const userData = response as User
+      return userData
+    })
+    .catch((error) => {
+      console.error('Login failed:', error)
+      throw error
+    });
   }
 
   function logout() {

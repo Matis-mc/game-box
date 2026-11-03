@@ -3,8 +3,7 @@
         <SearchBar v-model="searchQuery" placeholder="Rechercher un jeu vidéo..." />
         <div class="resulat-list">
             <div class="result-item" v-for="jeu in filteredJeux" :key="jeu.id">
-                <h3>{{ jeu.titre }}</h3>
-                <p>{{ jeu.plateforme }}</p>
+                <JeuxVideoListItem :jeuVideo="jeu" />
             </div>
         </div>
     </div>
@@ -14,6 +13,7 @@
 import { useJeuVideoStore } from '@/stores/jeuVideoStore';
 import { computed } from 'vue';
 import SearchBar from '@/components/ui/SearchBar.vue';
+import JeuxVideoListItem from './JeuxVideoListItem.vue';
 
 
 const jeuVideoStore = useJeuVideoStore();

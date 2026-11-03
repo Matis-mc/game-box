@@ -20,9 +20,8 @@ async loginUser(username: String, password: String) {
         password: password
       })
       return {
-        userID: response.data.userID,
-        username: response.data.username,
-        token: response.data.token
+        id: response.data.userID,
+        username: response.data.username
       }
     } catch (error) {
       console.error('Erreur login utilisateur:', error);
