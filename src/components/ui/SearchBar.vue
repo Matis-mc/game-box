@@ -24,14 +24,13 @@ const query = defineModel<string>({ default: '' })
 <style scoped>
 .search-bar {
   display: flex;
-  border: 1px solid var(--color-border);
   flex-direction: inline;
   gap: 4px;
   align-items: center;
   padding: 8px;
   border-radius: 50px;  
   box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
-  background-color: var(--color-background-subtle);
+  background-color: var(--surface-niveau-2);
 }
 
 img {
@@ -41,7 +40,11 @@ img {
 }
 
 input {
-  padding: 10px 8px;
+  padding: 8px 8px;
   border: none;
+  background: transparent;
+  outline: none;
+  color: var(--item-niveau-1);
 }
+
 </style>

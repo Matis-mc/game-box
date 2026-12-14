@@ -5,7 +5,9 @@ import { httpService } from '@/services/http'
 
 export interface User {
   id: string | number
-  username: string
+  username: string,
+  nom: string,
+  prenom :string
 }
 
 function loadUser(): User | null {
@@ -43,9 +45,20 @@ export const useAuthStore = defineStore('auth', () => {
     });
   }
 
+  async function register(prenom: string, nom: string, username: string, password: string) {
+    user.value = await httpService.registerUser(prenom, nom, username, password).then((response) => {
+      const userData = response as User
+      return userData
+    })
+    .catch((error) => {
+      console.error('Registration failed:', error)
+      throw error
+    });
+  }
+
   function logout() {
     user.value = null
   }
 
-  return { user, isLoggedIn, login, logout }
+  return { user, isLoggedIn, register,login, logout }
 })

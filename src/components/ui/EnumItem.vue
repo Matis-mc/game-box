@@ -1,16 +1,18 @@
 <template>
     <div class="enum-item">
         <img :src="`/assets/icons/enum/${enumValue.toLowerCase()}.png`" alt="Icon" class="enum-icon" />
-        <span>{{ enumValue }}</span>
+        <span v-if="display">{{ enumValue }}</span>
     </div>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
 
-const props = defineProps<{
-  enumValue: string
-}>()
+const props = withDefaults(defineProps<{
+  enumValue: string,
+  display?: boolean
+}>(), {
+  display: true
+})
 
 </script>    
 
@@ -22,7 +24,5 @@ const props = defineProps<{
 }
 .enum-icon {
   width: 24px;
-  height: 24px;
 }
 </style>
-

@@ -2,17 +2,16 @@
   color-scheme: light;
 
   /* Marque */
-  --color-primary:          var(--blue-600);
-  --color-primary-hover:    var(--blue-700);
-  --color-primary-active:   var(--blue-700);
-  --color-primary-subtle:   var(--blue-50);
-  --color-on-primary:       var(--gray-0);
+  --color-primary:          var(--red);
+  --color-on-primary:       var(--lavender);
+
+  --color-secondary:        var(--lavender-50);
 
   /* Fonds */
-  --color-background:       var(--gray-50);
-  --color-surface:          var(--gray-0);
-  --color-surface-raised:   var(--gray-0);
-  --color-surface-hover:    var(--gray-100);
+  --color-background:       var(--beige);
+  --color-surface:          var(--black-50);
+  --color-surface-raised:   var(--black-100);
+  --color-surface-hover:    var(--black-50);
   --color-overlay:          rgb(15 23 42 / 0.5);
 
   /* Textes */
@@ -22,9 +21,10 @@
   --color-text-link:        var(--blue-600);
 
   /* Bordures */
-  --color-border:           var(--gray-200);
+  --color-border:           var(--red);
   --color-border-strong:    var(--gray-300);
   --color-border-focus:     var(--blue-500);
+  --color-border-yellow:    var(--yellow-500);
 
   /* États */
   --color-success:          var(--green-600);
@@ -38,4 +38,31 @@
   --color-warning:          var(--orange-600);
   --color-warning-subtle:   var(--orange-100);
   --color-warning-text:     var(--orange-800);
+
+
+  /* marque */
+
+  --surface-niveau-1: var(--beige);
+  --surface-niveau-1-light: var(--beige-light);
+  --surface-niveau-1-dark: var(--beige-dark);
+
+  --surface-niveau-2: var(--white);
+  --surface-niveau-2-light: var(--white);
+  --surface-niveau-2-dark: var(--white);
+
+  --item-niveau-1: var(--navy);
+  --item-niveau-1-light: var(--navy-light);
+  --item-niveau-1-dark: var(--navy-dark);
+
+  --item-niveau-2: var(--orange);
+  --item-niveau-2-light: var(--orange-light);
+  --item-niveau-2-dark: var(--orange-dark);
+
+  --box-shadow : rgba(50, 50, 93, 0.25) 0px 2px 5px -1px, rgba(0, 0, 0, 0.3) 0px 1px 3px -1px;
+  --box-shadow-spectacular:
+  rgba(0, 210, 220, 0.40) 5px 5px,
+  rgba(0, 160, 180, 0.30) 10px 10px,
+  rgba(255, 55, 35, 0.22) 15px 15px,
+  rgba(255, 115, 0, 0.15) 20px 20px,
+  rgba(255, 185, 0, 0.08) 25px 25px;
 }

@@ -23,4 +23,31 @@
   --green-100: #dcfce7;  --green-600: #16a34a;  --green-800: #166534;
   --red-100:   #fee2e2;  --red-600:   #dc2626;  --red-800:   #991b1b;
   --orange-100:#ffedd5;  --orange-600:#ea580c;  --orange-800:#9a3412;
+
+  /*MArque*/
+  --black: #020202;
+  --black-50: #0f172a;
+  --black-100: #000000;
+  --red: #ff220C;
+  --lavender: #f1e4e8;
+  --lavender-50: #e2dcde;
+  --lavender-200: #ceb1be;
+
+  --beige: #ffe7d1;
+  --beige-light: #faf9e8;
+  --beige-dark: #c2c1b1;
+
+  --white: #fff9f0;
+
+  --navy: #0f2747;
+  --navy-light: #1c4983;
+  --navy-dark: #08172b;
+
+
+  --orange: #ff7a00;
+  --orange-light: #f58d2c;
+  --orange-dark: #ce6a0d;
+
+
+
 }

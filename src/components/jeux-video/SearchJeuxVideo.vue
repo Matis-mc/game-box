@@ -3,7 +3,10 @@
         <SearchBar v-model="searchQuery" placeholder="Rechercher un jeu vidéo..." />
         <div class="resulat-list">
             <div class="result-item" v-for="jeu in filteredJeux" :key="jeu.id">
-                <JeuxVideoListItem :jeuVideo="jeu" />
+                <JeuxVideoListItem
+                    :jeuVideo="jeu"
+                    @select="emit('select-game', $event)"
+                />
             </div>
         </div>
     </div>
@@ -14,10 +17,13 @@ import { useJeuVideoStore } from '@/stores/jeuVideoStore';
 import { computed } from 'vue';
 import SearchBar from '@/components/ui/SearchBar.vue';
 import JeuxVideoListItem from './JeuxVideoListItem.vue';
+import type { JeuVideo } from '@/model/JeuVideo'
 
 
 const jeuVideoStore = useJeuVideoStore();
-const jeux = jeuVideoStore.games;
+const emit = defineEmits<{
+    'select-game': [game: JeuVideo]
+}>()
 
 const searchQuery = defineModel<string>({ default: '' })
 
@@ -25,7 +31,7 @@ const filteredJeux = computed(() => {
     if (!searchQuery.value || searchQuery.value.length < 3) {
         return [];
     }
-    return jeux.filter(jeu => 
+    return jeuVideoStore.games.filter(jeu => 
         jeu.titre.toLowerCase().includes(searchQuery.value.toLowerCase())
     )
 })

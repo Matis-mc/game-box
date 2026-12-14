@@ -1,40 +1,115 @@
 <template >
-    <div class="jeux-video-list-item">
-        <h3>{{ jeuVideo.titre }}</h3>
-        <EnumItem :enumValue="jeuVideo.genre" />
-        <p>{{ jeuVideo.plateforme }} - {{ jeuVideo.langue }}</p>
-        <p>{{ jeuVideo.complet }}</p>
-        <p>{{ jeuVideo.condition }}</p>
+    <div
+      class="jeux-video-list-item"
+      role="button"
+      tabindex="0"
+      :aria-label="`Afficher la fiche de ${jeuVideo.titre}`"
+      aria-haspopup="dialog"
+      @click="openDetails"
+      @keydown.enter="openDetails"
+      @keydown.space.prevent="openDetails"
+    >
+        <div class="genre-div">
+          <EnumItem :enumValue="jeuVideo.genre" :display="false"/>
+        </div>
+        <div class="info-div" >
+          <div class="titre-div">
+            <h3 class="titre">{{ jeuVideo.titre }}</h3>
+          </div>
+          <div class="evaluation-div">
+            <p class="plateforme">{{ jeuVideo.plateforme }}</p>
+            <EnumItem class="langue" :enumValue="jeuVideo.langue" :display=false />
+            <div class="condition-div">
+              <img :src="`/assets/icons/enum/${jeuVideo.condition.toLowerCase()}.png`" alt="Icon" class="condition-img" />
+            </div>
+          </div>
+        </div>
+        <div v-if="!isComplet" class = "deux-colonnes">
+          <p class="complet">{{ jeuVideo.complet }}</p>
+        </div>
         <p v-if="jeuVideo.description">Description: {{ jeuVideo.description }}</p>
     </div>
 </template>
 
 <script setup lang="ts">
-import { JeuVideo } from '@/model/JeuVideo.ts'  
+import type { JeuVideo } from '@/model/JeuVideo.ts'
 import EnumItem from '@/components/ui/EnumItem.vue'
+import { computed } from 'vue';
 
-defineProps<{
+const props = defineProps<{
   jeuVideo: JeuVideo
 }>()
 
+const emit = defineEmits<{
+  select: [jeuVideo: JeuVideo]
+}>()
+
+const isComplet = computed(() => {
+  return props.jeuVideo.complet === 'Complet';
+});
+
+function openDetails() {
+  emit('select', props.jeuVideo)
+}
 
 </script>
 
 <style scoped>  
 
 .jeux-video-list-item {
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  padding: 16px;
-  margin-bottom: 16px;
-  background-color: var(--color-background-surface);
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  display: grid;
-  grid-template-columns: 1fr;
+  display: flex;
+  flex-direction: inline;
+  padding:8px 16px;
+  background-color: var(--surface-niveau-2);
+  border-radius: 12px;
+  cursor: pointer;
 }
 
 h3, p {
   margin: 0;
+}
+
+.titre-div{
+  display: flex;
+  align-items: center;
+}
+
+.genre-div{
+  display: flex;
+  align-items: center;
+  margin-right: 10px;
+}
+
+.info-div{
+  display: flex;
+  flex-direction: column;
+}
+
+.evaluation-div{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); 
+  margin-top: 5px;
+}
+
+.condition-div {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+}
+
+.condition-img {
+  height: 24px;
+  border-radius: 15px;
+  border: 3px solid var(--color-border-yellow);
+  padding: 4px;
+  align-self: right;
+}
+
+
+.titre {
+  font-size: 1.2rem;
+  font-weight: bold;
 }
 
 </style>

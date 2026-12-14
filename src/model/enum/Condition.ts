@@ -1,7 +1,7 @@
 export enum Condition {
-    SOUS_BLISTER = 'Sous blister',
-    COMME_NEUF = 'Comme neuf',
-    BON_ETAT = 'Bon état',
-    MOYEN_ETAT = 'Moyen état',
-    MAUVAIS_ETAT = 'Mauvais état'
+    SOUS_BLISTER = 'Blister',
+    COMME_NEUF = 'Neuf',
+    BON_ETAT = 'Bon',
+    MOYEN_ETAT = 'Moyen',
+    MAUVAIS_ETAT = 'Mauvais'
 }

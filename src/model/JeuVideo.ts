@@ -14,8 +14,9 @@ export class JeuVideo{
     genre: Genre;
     deleted: boolean = false;
     sync: boolean = false; // Indique si le jeu a été synchronisé avec le serveur
+    dateAjout: Date = new Date(); // Date d'ajout du jeu vidéo
 
-    public constructor(id: number, titre: string, plateforme: string, langue: string, complet: Completude, condition: Condition, description: string, genre: Genre, sync: boolean = false) {
+    public constructor(id: number, titre: string, plateforme: string, langue: string, complet: Completude, condition: Condition, description: string, genre: Genre, dateAjout: Date = new Date(), sync: boolean = false) {
         this._id = id;
         this.titre = titre;
         this.plateforme = plateforme;
@@ -24,6 +25,7 @@ export class JeuVideo{
         this.condition = condition;
         this.description = description;
         this.genre = genre;
+        this.dateAjout = dateAjout;
         this.sync = sync;
     }
 
@@ -65,6 +67,10 @@ export class JeuVideo{
 
     public getGenre(): Genre {
         return this.genre;
+    }
+
+    public getDateAjout(): Date {
+        return this.dateAjout;
     }
 
     public isSync(): boolean {

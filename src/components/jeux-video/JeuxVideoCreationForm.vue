@@ -21,7 +21,6 @@
             />
         </div>
         <div class="form-group">
-            <label for="Completude">Complet</label>
             <PushButtonList
                 v-model="jeuxVideoForm.complet"
                 :buttons="Object.values(Completude)"
@@ -29,7 +28,6 @@
             />
         </div>
         <div class="form-group">
-            <label for="Condition">Condition</label>
             <PushButtonList
                 v-model="jeuxVideoForm.condition"
                 :buttons="Object.values(Condition)" 
@@ -37,10 +35,9 @@
             />
         </div>
         <div class="form-group">
-            <label for="langue">Langue</label>
             <PushButtonList
                 v-model="jeuxVideoForm.langue"
-                :buttons="['Français', 'Anglais', 'Autre']" 
+                :buttons="['Francais', 'Internationnale']" 
                 label="Langue"
             />
         </div>
@@ -139,25 +136,29 @@ function resetForm() {
   flex-direction: column;
   gap: 16px;
   padding: 16px;
-  border: 1px solid var(--color-border);
   border-radius: 8px;
-  background-color: var(--color-background-subtle);
+  background-color: var(--surface-niveau-2);
+  box-shadow: var(--box-shadow-spectacular);
   align-items: center;
-  width: 50%;
 }
 
 .form-group {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  width: 100%;
+  padding-top: 5px;
 }
 
-submit-button {
+.form-group + .form-group {
+    border-top: 1px solid var(--item-niveau-1-dark);
+}
+
+.submit-button {
   padding: 10px 16px;
   border: none;
   border-radius: 4px;
-  background-color: var(--color-primary);
-  color: var(--color-text-on-primary);
+  background-color: var(--surface-niveau-1);
   cursor: pointer;
 }
 

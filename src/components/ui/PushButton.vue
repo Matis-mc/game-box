@@ -34,15 +34,14 @@ const emit = defineEmits(['click'])
   border-radius: 15px;
   font: inherit;
   cursor: pointer;
-  background: var(--color-primary);
+  background: var(--item-niveau-1);
   color: var(--color-on-primary);
 }
 
 .push-btn:hover  { background: var(--color-primary-hover); }
 
 .push-btn--active {
-  background: var(--color-primary);
-  border-color: var(--color-primary);
+  background: var(--item-niveau-2);
   color: var(--color-on-primary);
   font-weight: 600;
 }
