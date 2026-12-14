@@ -22,6 +22,11 @@ const router = createRouter({
       name: 'home',
       component: () => import('@/views/HomeView.vue'),
     },
+    {
+      path: '/statistiques',
+      name: 'statistiques',
+      component: () => import('@/views/StatistiqueView.vue'),
+    },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
 })
