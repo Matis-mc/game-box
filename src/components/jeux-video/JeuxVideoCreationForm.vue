@@ -85,6 +85,9 @@ const jeuxVideoForm = reactive<JeuxVideoFormData>({
 
 const submitting = ref(false);
 const { saveGame } = useJeuVideoStore()
+const emit = defineEmits<{
+  created: []
+}>()
 
 function validateForm(): boolean {
   // Logique de validation du formulaire
@@ -112,6 +115,7 @@ function submitForm() {
     saveGame(jeuxVideo);
     console.log('Form data:', jeuxVideoForm)
     resetForm();
+    emit('created');
   } else {
     console.log('Form is invalid')
   }

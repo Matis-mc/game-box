@@ -1,20 +1,11 @@
 <script setup lang="ts">
-import { useRouter } from 'vue-router'
-import { useAuthStore } from '@/stores/auth'
-import PushButtonList from '@/components/ui/PushButtonList.vue'
-import SelectBox from '@/components/ui/SelectBox.vue'
-import { computed, h, ref } from 'vue'
-import SearchBar from '@/components/ui/SearchBar.vue'
+import { computed, ref } from 'vue'
 import JeuxVideoCreationForm from '@/components/jeux-video/JeuxVideoCreationForm.vue'
 import JeuxVideoList from '@/components/jeux-video/JeuxVideoList.vue'
 import SearchJeuxVideo from '@/components/jeux-video/SearchJeuxVideo.vue'
 import CardModal from '@/components/ui/CardModal.vue'
 import JeuVideoCard from '@/components/jeux-video/JeuVideoCard.vue'
 import type { JeuVideo } from '@/model/JeuVideo'
-
-const platforms = ['steam', 'playstation', 'xbox', 'nintendo', 'epic games']
-const auth = useAuthStore()
-const router = useRouter()
 
 type ModalContent = 'creation' | 'game' | null
 
@@ -32,14 +23,13 @@ function openCreationForm() {
   activeModal.value = 'creation'
 }
 
+function closeCreationForm() {
+  activeModal.value = null
+}
+
 function openGameCard(game: JeuVideo) {
   selectedGame.value = game
   activeModal.value = 'game'
-}
-
-async function logout() {
-  auth.logout()
-  await router.push({ name: 'login' })
 }
 
 </script>
@@ -54,7 +44,10 @@ async function logout() {
     <SearchJeuxVideo class="search-div" @select-game="openGameCard" />
 
     <CardModal v-model:open="isModalOpen">
-      <JeuxVideoCreationForm v-if="activeModal === 'creation'" />
+      <JeuxVideoCreationForm
+        v-if="activeModal === 'creation'"
+        @created="closeCreationForm"
+      />
       <JeuVideoCard
         v-else-if="activeModal === 'game' && selectedGame"
         :jeu-video="selectedGame"
