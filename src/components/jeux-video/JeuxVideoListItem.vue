@@ -58,7 +58,9 @@ function openDetails() {
 
 .jeux-video-list-item {
   display: flex;
-  flex-direction: inline;
+  flex-direction: row;
+  width: 100%;
+  box-sizing: border-box;
   padding:8px 16px;
   background-color: var(--surface-niveau-2);
   border-radius: 12px;
@@ -83,17 +85,21 @@ h3, p {
 .info-div{
   display: flex;
   flex-direction: column;
+  flex: 1;
+  min-width: 0;
 }
 
 .evaluation-div{
   display: grid;
-  grid-template-columns: repeat(3, 1fr); 
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  justify-items: center;
+  text-align: center;
   margin-top: 5px;
 }
 
 .condition-div {
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
   align-items: center;
   width: 100%;
 }
@@ -103,7 +109,6 @@ h3, p {
   border-radius: 15px;
   border: 3px solid var(--color-border-yellow);
   padding: 4px;
-  align-self: right;
 }
 
 

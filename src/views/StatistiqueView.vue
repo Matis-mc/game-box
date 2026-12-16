@@ -1,11 +1,12 @@
 <script setup lang="ts">
+import AppHeader from '@/components/header/AppHeader.vue'
 import RepartitionComponent from '@/components/statistiques/RepartitionComponent.vue'
 </script>
 
 <template>
   <main class="statistique-view">
-    <h1 class="statistique-view__title">Statistiques de ma collection</h1>
-    <RepartitionComponent />
+    <AppHeader />
+    <RepartitionComponent class="statistique-view__repartition" />
   </main>
 </template>
 
@@ -15,19 +16,11 @@ import RepartitionComponent from '@/components/statistiques/RepartitionComponent
   min-height: 100vh;
   flex-direction: column;
   gap: 1.5rem;
-  padding: 2rem;
   background-color: var(--color-background);
 }
 
-.statistique-view__title {
-  margin: 0;
-  color: var(--item-niveau-1);
-  text-align: center;
+.statistique-view__repartition {
+  padding: 0 1rem 1rem;
 }
 
-@media (max-width: 30rem) {
-  .statistique-view {
-    padding: 1rem;
-  }
-}
 </style>

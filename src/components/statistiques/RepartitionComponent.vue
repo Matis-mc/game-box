@@ -41,6 +41,7 @@ const jeuxParPlateforme = computed(() => compterPar((jeu) => jeu.plateforme))
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.5rem;
   width: 100%;
+  margin-top: 10vh;
 }
 
 .repartition__panel {

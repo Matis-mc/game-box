@@ -5,6 +5,7 @@ import JeuxVideoList from '@/components/jeux-video/JeuxVideoList.vue'
 import SearchJeuxVideo from '@/components/jeux-video/SearchJeuxVideo.vue'
 import CardModal from '@/components/ui/CardModal.vue'
 import JeuVideoCard from '@/components/jeux-video/JeuVideoCard.vue'
+import AppHeader from '@/components/header/AppHeader.vue'
 import type { JeuVideo } from '@/model/JeuVideo'
 
 type ModalContent = 'creation' | 'game' | null
@@ -36,10 +37,7 @@ function openGameCard(game: JeuVideo) {
 
 <template>
   <main class="page">
-    
-    <div class = "title-div">
-      <img :src="`/assets/icons/titre/titre_complet.png`" alt="GameBox" class="titre-img" />
-    </div>
+    <AppHeader />
 
     <SearchJeuxVideo class="search-div" @select-game="openGameCard" />
 
@@ -90,18 +88,6 @@ function openGameCard(game: JeuVideo) {
     height: 24px;
   }
 
-}
-
-.title-div {
-  position: fixed;
-  display: flex;
-  align-items: center;
-  margin-top: 3px;
-  width: 100%;
-  height:10%;
-  img{
-    width: 100%;
-  }
 }
 
 @media (max-width: 700px) {
