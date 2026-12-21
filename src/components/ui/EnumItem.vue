@@ -1,6 +1,6 @@
 <template>
     <div class="enum-item">
-        <img :src="`/assets/icons/enum/${enumValue.toLowerCase()}.png`" alt="Icon" class="enum-icon" />
+        <img :src="`/assets/icons/enum/${enumValue.toLowerCase()}.svg`" alt="Icon" class="enum-icon" />
         <span v-if="display">{{ enumValue }}</span>
     </div>
 </template>
@@ -23,6 +23,8 @@ const props = withDefaults(defineProps<{
   gap: 0.5rem;
 }
 .enum-icon {
-  width: 24px;
+  width: 32px;
+  height: 32px;
 }
+
 </style>

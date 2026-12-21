@@ -131,7 +131,6 @@ onUnmounted(clearLongPress)
   align-items: center;
   width: 100%;
   box-sizing: border-box;
-  padding:8px 16px;
   background-color: var(--surface-niveau-2);
   border-radius: 6px;
   cursor: pointer;
@@ -139,6 +138,7 @@ onUnmounted(clearLongPress)
   margin: 0 15px;
   box-shadow: var(--box-shadow-item);
   font-family: var(--videogame-label-font);
+
 }
 
 .delete-button {
@@ -182,6 +182,7 @@ h3, p {
   flex-direction: column;
   align-items: center;
   gap: 4px;
+  padding: 10px 0;
 }
 
 .condition-img {
@@ -198,7 +199,7 @@ h3, p {
   text-overflow: ellipsis;
   text-transform: uppercase;
   white-space: nowrap;
-  font-size: var(--font-pixel-size);
+  font-size: var(--font-size-xl);
   font-weight: bold;
   font-family: var(--videogame-title-font);
 }

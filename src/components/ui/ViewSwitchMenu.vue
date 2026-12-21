@@ -5,14 +5,14 @@
       class="view-switch-menu__link"
       aria-label="Liste des jeux"
     >
-      <img src="/assets/icons/dvd.png" alt="" />
+      <img src="/assets/icons/dvd.svg" alt="" />
     </RouterLink>
     <RouterLink
       :to="{ name: 'statistiques' }"
       class="view-switch-menu__link"
       aria-label="Statistiques"
     >
-      <img src="/assets/icons/statistiques.png" alt="" />
+      <img src="/assets/icons/statistiques.svg" alt="" />
     </RouterLink>
   </nav>
 </template>
@@ -47,15 +47,15 @@ const showMenu = computed(() => route.name === 'home' || route.name === 'statist
   width: 2.75rem;
   height: 2.75rem;
   place-items: center;
-  border-radius: 50%;
+  border-radius: 5%;
 }
 
 .view-switch-menu__link:hover {
-  background-color: var(--surface-niveau-1);
+  background-color: var(--item-niveau-2);
 }
 
 .view-switch-menu__link.router-link-exact-active {
-  background-color: var(--surface-niveau-1);
+  background-color: var(--item-niveau-2);
 }
 
 .view-switch-menu__link img {

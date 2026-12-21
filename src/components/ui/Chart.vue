@@ -120,6 +120,7 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 1rem;
   width: 100%;
+  font-family: var(--videogame-label-font);
 }
 
 .chart__canvas-container {
@@ -141,7 +142,7 @@ onBeforeUnmount(() => {
   margin: 0;
   padding: 0;
   list-style: none;
-  font-family: var(--font-pixel);
+  font-family: var(--videogame-label-font);
   font-size: var(--font-pixel-size);
 }
 
@@ -161,6 +162,8 @@ onBeforeUnmount(() => {
 
 .chart__label {
   overflow-wrap: anywhere;
+    font-family: var(--videogame-label-font);
+
 }
 
 .chart__value {

@@ -46,27 +46,14 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { JeuVideo } from '@/model/JeuVideo'
-import { Genre } from '@/model/enum/Genre'
 
 const props = defineProps<{
   jeuVideo: JeuVideo
 }>()
 
-const genreIcons: Partial<Record<Genre, string>> = {
-  [Genre.AVENTURE]: 'aventure.png',
-  [Genre.STRATEGIE]: 'strategie.png',
-  [Genre.SPORT]: 'sport.png',
-  [Genre.COURSE]: 'course.png',
-  [Genre.FPS]: 'fps.png',
-  [Genre.HORREUR]: 'horreur.png',
-  [Genre.MUSIQUE]: 'musique.png',
-  [Genre.COMBAT]: 'combat.png',
-  [Genre.AUTRE]: 'autre.png'
-}
-
 const categoryImage = computed(() => {
-  const image = genreIcons[props.jeuVideo.genre] ?? genreIcons[Genre.AUTRE]
-  return `/assets/icons/enum/${image}`
+  const image = props.jeuVideo.genre.toLowerCase() ?? 'autre'
+  return `/assets/icons/enum/${image}.svg`
 })
 
 const formattedDate = computed(() => {
@@ -85,9 +72,10 @@ const formattedDate = computed(() => {
   overflow-y: auto;
   padding: 18px;
   border: 5px solid var(--item-niveau-2);
-  border-radius: 24px;
-  background-color: var(--surface-niveau-1-light);
+  border-radius: 4px;
+  background-color: var(--surface-niveau-1-dark);
   box-shadow: var(--box-shadow-spectacular);
+  font-family: var(--videogame-label-font);
 }
 
 .card-illustration {
@@ -96,7 +84,7 @@ const formattedDate = computed(() => {
   align-items: center;
   justify-content: center;
   border: 2px solid var(--surface-niveau-1-dark);
-  border-radius: 14px;
+  border-radius: 4px;
   background-color: var(--surface-niveau-2);
 }
 
@@ -110,9 +98,9 @@ const formattedDate = computed(() => {
   margin: 14px 0;
   padding-bottom: 12px;
   border-bottom: 2px solid var(--item-niveau-2);
-  color: var(--item-niveau-1);
-  font-family: var(--font-pixel);
-  font-size: var(--font-pixel-size);
+  color: var(--surface-niveau-2);
+  font-family: var(--videogame-title-font);
+  font-size: var(--font-size-xl);
   text-align: center;
   text-transform: uppercase;
   overflow-wrap: anywhere;

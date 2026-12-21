@@ -1,6 +1,6 @@
 <template>
     <div class="search-bar">
-        <img src="@/assets/icons/chercher.png" alt="Search Icon" />
+        <img src="/assets/icons/loupe.svg" alt="Search Icon" />
         <input
         type="text"
         v-model="query"
