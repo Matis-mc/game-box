@@ -1,13 +1,14 @@
 import type { Genre } from "./enum/Genre";
 import type { Completude } from "./enum/Completude";
 import type { Condition } from "./enum/Condition";
+import type { Langue } from "./enum/Langue";
 
 export class JeuVideo{
 
     _id: number | null;
     titre: string;
     plateforme: string;
-    langue: string;
+    langue: Langue;
     complet: Completude;
     condition: Condition;
     description: string;
@@ -16,7 +17,7 @@ export class JeuVideo{
     sync: boolean = false; // Indique si le jeu a été synchronisé avec le serveur
     dateAjout: Date = new Date(); // Date d'ajout du jeu vidéo
 
-    public constructor(id: number | null, titre: string, plateforme: string, langue: string, complet: Completude, condition: Condition, description: string, genre: Genre, dateAjout: Date = new Date(), sync: boolean = false) {
+    public constructor(id: number | null, titre: string, plateforme: string, langue: Langue, complet: Completude, condition: Condition, description: string, genre: Genre, dateAjout: Date = new Date(), sync: boolean = false) {
         this._id = id;
         this.titre = titre;
         this.plateforme = plateforme;
@@ -41,7 +42,7 @@ export class JeuVideo{
         return this.plateforme;
     }
 
-    public getLangue(): string {
+    public getLangue(): Langue {
         return this.langue;
     }
 

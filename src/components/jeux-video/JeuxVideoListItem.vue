@@ -44,7 +44,7 @@
       :aria-label="`Supprimer ${jeuVideo.titre}`"
       @click.stop="deleteGame"
     >
-      Supprimer
+      <img class="delete-icon" src="/assets/icons/poubelle.png" alt="" aria-hidden="true" />
     </button>
   </div>
 </template>
@@ -138,9 +138,14 @@ onUnmounted(clearLongPress)
   border: 0;
   border-radius: 0.5rem;
   padding: 0.5rem 0.75rem;
-  background-color: var(--surface-niveau-1);
+  background-color: var(--surface-niveau-1-clear);
   color: var(--item-niveau-1);
   cursor: pointer;
+}
+
+.delete-icon {
+  width: 16px;
+  height: 16px;
 }
 
 h3, p {

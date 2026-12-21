@@ -82,8 +82,13 @@ async loginUser(username: String, password: String) {
   async deleteGame(games: JeuVideo[]) {
     const userId = this.currentUserId();
     try {
-      await axios.post(VITE_API_URL + "/games/deleted/" + userId, games);
-      games.forEach(game => game.sync = true);
+      games.forEach(async game => 
+        { 
+          if(game.id) {
+            await axios.delete(VITE_API_URL + "/games/" + game.id + "/" + userId);
+          }
+          game.sync = true
+        });
     } catch (error) {
       console.error('Erreur lors de la suppression des jeux vidéo:', error);
       if (error instanceof Error) {

@@ -28,7 +28,7 @@
         </div>
     </div>
     <div v-if="visibleGames.length === 0">
-        <p>Aucun jeu vidéo trouvé.</p>
+        <p class="empty-message">Aucun jeu vidéo trouvé.</p>
     </div>
 </template>
 
@@ -72,6 +72,10 @@ const emit = defineEmits<{
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+
+.empty-message {
+  text-align: center;
 }
 
 .list-controls :deep(.filter-select),

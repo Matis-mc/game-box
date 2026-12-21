@@ -55,6 +55,7 @@
 import { Genre } from '@/model/enum/Genre.ts'
 import { Completude } from '@/model/enum/Completude'
 import { Condition } from '@/model/enum/Condition'
+import { Langue } from '@/model/enum/Langue'
 import { reactive, ref } from 'vue'
 import SelectBox from '../ui/SelectBox.vue'
 import { Console } from '@/model/enum/Console'
@@ -66,7 +67,7 @@ import { JeuVideo } from '@/model/JeuVideo.ts'
 interface JeuxVideoFormData {
   titre: string
   plateforme: string
-  langue: string
+  langue: Langue
   complet: Completude
   condition: Condition
   description: string
@@ -76,7 +77,7 @@ interface JeuxVideoFormData {
 const jeuxVideoForm = reactive<JeuxVideoFormData>({
   titre: '',
   plateforme: '',
-  langue: '',
+  langue: Langue.FRANCAIS,
   complet: Completude.COMPLET,
   condition: Condition.COMME_NEUF,
   description: '',
@@ -124,7 +125,7 @@ function submitForm() {
 function resetForm() {
   jeuxVideoForm.titre = '';
   jeuxVideoForm.plateforme = '';
-  jeuxVideoForm.langue = '';
+  jeuxVideoForm.langue = Langue.FRANCAIS;
   jeuxVideoForm.complet = Completude.COMPLET;
   jeuxVideoForm.condition = Condition.COMME_NEUF;
   jeuxVideoForm.description = '';
