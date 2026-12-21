@@ -3,8 +3,8 @@
   --font-pixel: "Archivo Black", sans-serif;
   --videogame-title-font: "Big Shoulders Display", sans-serif;
   --videogame-label-font: "Pixelify Sans", sans-serif;
-  --font-size-xs: 0.75rem;
-  --font-size-sm: 0.875rem;
+  --font-size-xs: 0.5rem;
+  --font-size-sm: 0.75rem;
   --font-size-md: 1rem;
   --font-size-lg: 1.25rem;
   --font-size-xl: 1.5rem;
@@ -71,9 +71,9 @@
   --item-niveau-1-light: var(--pink-light);
   --item-niveau-1-dark: var(--pink-dark);
 
-  --item-niveau-2: var(--orange);
-  --item-niveau-2-light: var(--orange-light);
-  --item-niveau-2-dark: var(--orange-dark);
+  --item-niveau-2: var(--yellow);
+  --item-niveau-2-light: var(--yellow-light);
+  --item-niveau-2-dark: var(--yellow-dark);
 
   --box-shadow : 8px 8px 0 -3px rgba(0, 0, 0);
   --box-shadow-item: inset 0 3px 0 rgba(255, 255, 255, .3), inset 0 -5px 0 rgba(0, 0, 0, .25);

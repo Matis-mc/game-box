@@ -23,6 +23,7 @@
             />
         </div>
         <div class="form-group">
+            <label>Contenu de la boite</label>
             <PushButtonList
                 v-model="jeuxVideoForm.complet"
                 :buttons="Object.values(Completude)"
@@ -30,6 +31,7 @@
             />
         </div>
         <div class="form-group">
+            <label>Etat</label>
             <PushButtonList
                 v-model="jeuxVideoForm.condition"
                 :buttons="Object.values(Condition)" 
@@ -37,6 +39,7 @@
             />
         </div>
         <div class="form-group">
+            <label>Langue</label>
             <PushButtonList
                 v-model="jeuxVideoForm.langue"
                 :buttons="['Francais', 'Internationnale']" 
@@ -45,7 +48,7 @@
         </div>
         
         <button class="submit-button" type="submit" :disabled="submitting">
-            {{ submitting ? 'Envoi…' : 'Envoyer' }}
+            {{ submitting ? 'Envoi…' : 'Ajouter à la pile' }}
         </button> 
         
         
@@ -141,12 +144,14 @@ function resetForm() {
 .jv-form {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 5px;
   padding: 16px;
   border-radius: 8px;
-  background-color: var(--surface-niveau-2);
+  background-color: var(--surface-niveau-1);
   box-shadow: var(--box-shadow);
   align-items: center;
+  color: var(--color-on-primary);
+  font-family: var(--videogame-label-font);
 }
 
 .form-group {
@@ -157,16 +162,31 @@ function resetForm() {
   padding-top: 5px;
 }
 
-.form-group + .form-group {
-    border-top: 1px solid var(--item-niveau-1-dark);
-}
 
 .submit-button {
   padding: 10px 16px;
-  border: none;
+  border: var(--border);
   border-radius: 4px;
-  background-color: var(--surface-niveau-1);
+  background-color: var(--item-niveau-1);
   cursor: pointer;
+  width: 100%;
+  font-family: var(--videogame-label-font);
+  font-size: var(--font-size-lg);
+  color: var(--color-on-secundary);
+  justify-content: center;
+  box-shadow: var(--box-shadow-item);
+  font-weight: 600;
+
+}
+
+input[type="text"] {
+  padding: 8px;
+  border: var(--border);
+  border-radius: 4px;
+  background-color: var(--surface-niveau-2);
+  color: var(--color-text);
+  font-family: var(--videogame-label-font);
+  font-size: var(--font-pixel-size);
 }
 
 </style>

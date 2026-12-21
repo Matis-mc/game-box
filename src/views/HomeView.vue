@@ -78,15 +78,17 @@ function openGameCard(game: JeuVideo) {
 
 .btn-editing {
   position: fixed;
+  z-index: 1200;
   bottom: 20px;
   right: 20px;
   padding: 15px 15px;
   background-color: var(--item-niveau-1);
   color: white;
   border: none;
-  border-radius: 100px;
+  border-radius: 2px;
   cursor: pointer;
   box-shadow: var(--box-shadow);
+  border: var(--border);
 
   img {
     width: 24px;
@@ -98,14 +100,12 @@ function openGameCard(game: JeuVideo) {
 @media (max-width: 700px) {
   .search-div {
     position: fixed;
-    left: 0;
-    width: 100%;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) max-content;
     align-items: center;
     margin-top: 15%;
-    padding: 0 0 10px;
     z-index: 100;
+    gap: 8px;
   }
 }
 
@@ -113,7 +113,6 @@ function openGameCard(game: JeuVideo) {
   .search-div {
     position: fixed;
     left: 0;
-    width: 100%;
     display: grid;
     grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
     align-items: center;
@@ -121,6 +120,12 @@ function openGameCard(game: JeuVideo) {
     padding: 0 0 10px;
     z-index: 100;
   }
+}
+
+.search-div {
+  box-sizing: border-box;
+  width: 100%;
+  padding-inline: 16px;
 }
 
 .search-input {
@@ -133,6 +138,30 @@ function openGameCard(game: JeuVideo) {
   justify-self: center;
 }
 
+@media (max-width: 700px) {
+  .search-input {
+    grid-column: 1;
+    justify-self: stretch;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .search-input :deep(.search-bar) {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .search-input :deep(input) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .connection-indicator {
+    grid-column: 2;
+    justify-self: end;
+  }
+}
+
 .jeux-video-list {
   display: flex;
   flex-direction: column;
@@ -141,6 +170,7 @@ function openGameCard(game: JeuVideo) {
   padding:0;
   width: 100%;
   height: 100%;
+  margin-bottom: 100px;
 }
 
 </style>

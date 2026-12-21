@@ -39,6 +39,16 @@ export enum Console {
 // Le namespace associe une couleur à chaque valeur de l'enum.
 // eslint-disable-next-line @typescript-eslint/no-namespace
 export namespace Console {
+    const labelsByValue: Partial<Record<Console, string>> = {
+        [Console.PS1]: 'PlayStation 1',
+        [Console.PS2]: 'PlayStation 2',
+        [Console.PS3]: 'PlayStation 3',
+        [Console.PS4]: 'PlayStation 4',
+        [Console.PS5]: 'PlayStation 5',
+        [Console.PSP]: 'PlayStation Portable',
+        [Console.PSVITA]: 'PlayStation Vita',
+    }
+
     const colorByPlatform: Record<Console, string> = {
         [Console.PS1]: 'var(--color-platform-playstation)',
         [Console.PS2]: 'var(--color-platform-playstation)',
@@ -68,6 +78,15 @@ export namespace Console {
         [Console.SEGASATURN]: 'var(--color-platform-sega)',
         [Console.SEGADREAMCAST]: 'var(--color-platform-sega)',
         [Console.PC]: 'var(--color-platform-pc)',
+    }
+
+    export function labelFor(platform: string): string {
+        const value = Console[platform as keyof typeof Console]
+        if (typeof value !== 'string') {
+            return platform
+        }
+
+        return labelsByValue[value as Console] ?? value
     }
 
     export function colorFor(platform: string): string {

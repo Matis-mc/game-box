@@ -19,10 +19,10 @@
     >
         <div class="left-div">
           <EnumItem :enumValue="jeuVideo.genre" :display="false"/>
-          <p class="plateforme">{{ Console[jeuVideo.plateforme] }}</p>
         </div>
         <div class="central-div" >
             <h3 class="titre">{{ jeuVideo.titre }}</h3>
+            <p class="plateforme">{{ Console.labelFor(jeuVideo.plateforme) }}</p>
             <p v-if="jeuVideo.description">Description: {{ jeuVideo.description }}</p>
         </div>
         <div class="right-div">

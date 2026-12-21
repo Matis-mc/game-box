@@ -31,6 +31,7 @@ const query = defineModel<string>({ default: '' })
   border-radius: 2px;  
   box-shadow: var(--box-shadow);
   background-color: var(--surface-niveau-2);
+  border: var(--border);
 }
 
 img {

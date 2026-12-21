@@ -35,8 +35,8 @@ const showMenu = computed(() => route.name === 'home' || route.name === 'statist
   align-items: center;
   gap: 0.25rem;
   padding: 0.375rem;
-  border: 1px solid var(--surface-niveau-1-dark);
-  border-radius: 999px;
+  border: var(--border);
+  border-radius: 2px;
   background-color: var(--surface-niveau-2);
   box-shadow: var(--box-shadow);
   transform: translateX(-50%);

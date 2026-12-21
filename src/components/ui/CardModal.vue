@@ -64,7 +64,6 @@ function restoreFocus() {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 16px;
   background-color: var(--color-overlay);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
@@ -77,13 +76,13 @@ function restoreFocus() {
   max-height: 90vh;
   flex-direction: column;
   overflow-y: auto;
-  padding: 2rem;
   border-radius: 12px;
+  border: var(--border);
 }
 
 .close-btn {
   position: absolute;
-  top: 2rem;
+  top: 1rem;
   right: 2rem;
   padding: 0;
   margin: 15px;

@@ -73,6 +73,7 @@ const emit = defineEmits<{
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding-inline: 8px;
 }
 
 .empty-message {
@@ -113,6 +114,14 @@ const emit = defineEmits<{
     border-top: 4px solid rgb(224, 173, 116);
     border-bottom: 6px solid rgb(110, 69, 38);
     box-sizing: border-box;
+  }
+
+  .jeux-video-list-items > .jeux-video-list-item-wrapper:nth-child(even) {
+    transform: translateX(2px);
+  }
+
+  .jeux-video-list-items > .jeux-video-list-item-wrapper:nth-child(odd) {
+    transform: translateX(-2px);
   }
 }
 

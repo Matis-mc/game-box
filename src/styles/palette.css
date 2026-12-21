@@ -51,9 +51,13 @@
   --green-light: #1c5e4f;
   --green-dark: #0d1b18;
 
-  --pink : #ff00a0;
+  --pink : #FF4F8B;
   --pink-light: #ff66c2;
   --pink-dark: #cc0080;
+
+  --yellow : #FFD23F;
+  --yellow-light: #fef08a;
+  --yellow-dark: #ca8a04;
 
 
 }
