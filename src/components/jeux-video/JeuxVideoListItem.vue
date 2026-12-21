@@ -4,6 +4,7 @@
       class="jeux-video-list-item"
       role="button"
       tabindex="0"
+      :style="{ backgroundColor: platformBackgroundColor }"
       :aria-label="`Afficher la fiche de ${jeuVideo.titre}`"
       aria-haspopup="dialog"
       @click="handleClick"
@@ -16,25 +17,23 @@
       @keydown.delete.prevent="showDeleteOption = true"
       @keydown.esc="showDeleteOption = false"
     >
-        <div class="genre-div">
+        <div class="left-div">
           <EnumItem :enumValue="jeuVideo.genre" :display="false"/>
+          <p class="plateforme">{{ Console[jeuVideo.plateforme] }}</p>
         </div>
-        <div class="info-div" >
-          <div class="titre-div">
+        <div class="central-div" >
             <h3 class="titre">{{ jeuVideo.titre }}</h3>
+            <p v-if="jeuVideo.description">Description: {{ jeuVideo.description }}</p>
+        </div>
+        <div class="right-div">
+          <EnumItem class="langue" :enumValue="jeuVideo.langue" :display=false />
+          <div class="condition-div">
+            <img :src="`/assets/icons/enum/${jeuVideo.condition.toLowerCase()}.png`" alt="Icon" class="condition-img" />
           </div>
-          <div class="evaluation-div">
-            <p class="plateforme">{{ jeuVideo.plateforme }}</p>
-            <EnumItem class="langue" :enumValue="jeuVideo.langue" :display=false />
-            <div class="condition-div">
-              <img :src="`/assets/icons/enum/${jeuVideo.condition.toLowerCase()}.png`" alt="Icon" class="condition-img" />
-            </div>
+          <div v-if="!isComplet" class = "deux-colonnes">
+            <p class="complet">{{ jeuVideo.complet }}</p>
           </div>
         </div>
-        <div v-if="!isComplet" class = "deux-colonnes">
-          <p class="complet">{{ jeuVideo.complet }}</p>
-        </div>
-        <p v-if="jeuVideo.description">Description: {{ jeuVideo.description }}</p>
     </div>
     <button
       v-if="showDeleteOption"
@@ -52,6 +51,7 @@
 <script setup lang="ts">
 import type { JeuVideo } from '@/model/JeuVideo.ts'
 import EnumItem from '@/components/ui/EnumItem.vue'
+import { Console } from '@/model/enum/Console'
 import { computed, nextTick, onUnmounted, ref } from 'vue';
 
 const props = defineProps<{
@@ -63,6 +63,9 @@ const emit = defineEmits<{
   delete: [jeuVideo: JeuVideo]
 }>()
 
+const platformBackgroundColor = computed(() =>
+  Console.colorFor(props.jeuVideo.plateforme)
+)
 const showDeleteOption = ref(false)
 const deleteButton = ref<HTMLButtonElement | null>(null)
 let longPressTimer: ReturnType<typeof setTimeout> | null = null
@@ -123,15 +126,19 @@ onUnmounted(clearLongPress)
 }
 
 .jeux-video-list-item {
-  display: flex;
-  flex-direction: row;
-  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 4fr 2fr;
+  align-items: center;
   width: 100%;
   box-sizing: border-box;
   padding:8px 16px;
   background-color: var(--surface-niveau-2);
-  border-radius: 12px;
+  border-radius: 6px;
   cursor: pointer;
+  border: var(--border);
+  margin: 0 15px;
+  box-shadow: var(--box-shadow-item);
+  font-family: var(--videogame-label-font);
 }
 
 .delete-button {
@@ -158,32 +165,23 @@ h3, p {
   min-width: 0;
 }
 
-.genre-div{
+.left-div{
   display: flex;
+  flex-direction: column;
   align-items: center;
-  margin-right: 10px;
 }
 
-.info-div{
+.central-div{
   display: flex;
   flex-direction: column;
   flex: 1;
   min-width: 0;
 }
-
-.evaluation-div{
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  justify-items: center;
-  text-align: center;
-  margin-top: 5px;
-}
-
-.condition-div {
+.right-div{
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  width: 100%;
+  gap: 4px;
 }
 
 .condition-img {
@@ -202,7 +200,13 @@ h3, p {
   white-space: nowrap;
   font-size: var(--font-pixel-size);
   font-weight: bold;
-  font-family: var(--font-pixel);
+  font-family: var(--videogame-title-font);
+}
+
+.plateforme {
+  font-size: var(--font-size-sm);
+  font-weight: bold;
+  font-family: var(--videogame-label-font);
 }
 
 </style>

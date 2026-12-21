@@ -10,7 +10,8 @@
         <TriJeuxVideo :games="filteredGames" @sorted="sortedGames = $event" />
     </div>
     <div class="jeux-video-list-items">
-        <JeuxVideoListItem
+        <div class="etagere"></div>
+      <JeuxVideoListItem
         v-for="jeuVideo in visibleGames"
         :key="jeuVideo.id ?? `${jeuVideo.titre}-${jeuVideo.plateforme}-${jeuVideo.dateAjout}`"
         :jeuVideo="jeuVideo"
@@ -93,15 +94,25 @@ const emit = defineEmits<{
 @media (max-width: 700px) {
   .jeux-video-list-items {
     display: flex;
+    height: 100%;
     flex-direction: column;
-    margin: 8px;
-    border-radius: 15px;
-    background-color: var(--surface-niveau-2);
-    box-shadow : var(--box-shadow)
+    box-shadow : var(--box-shadow);
+    flex-direction: column-reverse;
   }
 
   .jeux-video-cards {
     display: none;
+  }
+
+  .etagere {
+    left: 0px;
+    right: 0px;
+    bottom: 120px;
+    height: 24px;
+    background: rgb(185, 130, 79);
+    border-top: 4px solid rgb(224, 173, 116);
+    border-bottom: 6px solid rgb(110, 69, 38);
+    box-sizing: border-box;
   }
 }
 

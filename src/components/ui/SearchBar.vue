@@ -24,12 +24,12 @@ const query = defineModel<string>({ default: '' })
 <style scoped>
 .search-bar {
   display: flex;
-  flex-direction: inline;
+  flex-direction: row;
   gap: 4px;
   align-items: center;
   padding: 8px;
-  border-radius: 50px;  
-  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+  border-radius: 2px;  
+  box-shadow: var(--box-shadow);
   background-color: var(--surface-niveau-2);
 }
 

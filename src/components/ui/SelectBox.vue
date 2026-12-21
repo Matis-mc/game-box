@@ -42,7 +42,7 @@ const id = useId()
   gap: 4px;
   width: 100%;
   padding: 10px;
-  border-radius: 12px;
+  border-radius: 2px;
   font-family: var(--font-pixel);
   font-size: var(--font-pixel-size);
 }
@@ -51,7 +51,7 @@ select {
   width: 100%;
   padding: 8px;
   border: 1px solid var(--surface-niveau-1-dark);
-  border-radius: 8px;
+  border-radius: 2px;
   background-color: var(--surface-niveau-2);
   color: var(--color-text);
   font: inherit;

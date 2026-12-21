@@ -7,7 +7,9 @@
         <div class="form-group">
             <SelectBox
                 v-model="jeuxVideoForm.plateforme"
-                :options="Object.values(Console).map(p => ({ label: p, value: p }))"
+                :options="Object.values(Console)
+                    .filter((platform): platform is Console => typeof platform === 'string')
+                    .map(platform => ({ label: platform, value: platform }))"
                 label="Plateforme"
                 placeholder="Sélectionnez une plateforme"
             />
