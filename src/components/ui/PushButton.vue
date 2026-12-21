@@ -33,6 +33,8 @@ const emit = defineEmits(['click'])
   border: 1px solid transparent;
   border-radius: 15px;
   font: inherit;
+  font-family: var(--font-pixel);
+  font-size: var(--font-pixel-size);
   cursor: pointer;
   background: var(--item-niveau-1);
   color: var(--color-on-primary);

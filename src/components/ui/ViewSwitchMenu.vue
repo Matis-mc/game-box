@@ -12,7 +12,7 @@
       class="view-switch-menu__link"
       aria-label="Statistiques"
     >
-      <img src="/assets/icons/etoile.png" alt="" />
+      <img src="/assets/icons/statistiques.png" alt="" />
     </RouterLink>
   </nav>
 </template>

@@ -76,12 +76,13 @@ function openGameCard(game: JeuVideo) {
   position: fixed;
   bottom: 20px;
   right: 20px;
-  padding: 10px 20px;
+  padding: 15px 15px;
   background-color: var(--item-niveau-1);
   color: white;
   border: none;
-  border-radius: 50px;
+  border-radius: 100px;
   cursor: pointer;
+  box-shadow: var(--box-shadow);
 
   img {
     width: 24px;
@@ -117,7 +118,6 @@ function openGameCard(game: JeuVideo) {
 .jeux-video-list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
   margin-top: 120px;
   z-index: 1;
   padding:0;

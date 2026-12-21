@@ -6,8 +6,13 @@
 body {
   background: var(--surface-niveau-1);
   color: var(--color-text);
+  font-family: var(--font-default);
   margin: 0;
   padding: 0;
+}
+
+input, textarea, select {
+  font-family: inherit;
 }
 
 a { color: var(--color-text-link); }
@@ -25,6 +30,8 @@ button {
   border: 1px solid transparent;
   border-radius: 25px;
   font: inherit;
+  font-family: var(--font-pixel);
+  font-size: var(--font-pixel-size);
   cursor: pointer;
   background: var(--item-niveau-1);
   color: var(--item-niveau-2);

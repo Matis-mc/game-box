@@ -52,4 +52,9 @@ watch(
 .filter-select :deep(.select-box) {
   width: min(220px, 100%);
 }
+
+.filter-select :deep(select) {
+  border: none;
+  box-shadow: var(--box-shadow);
+}
 </style>

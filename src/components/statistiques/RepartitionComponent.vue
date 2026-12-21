@@ -19,6 +19,7 @@ function compterPar(categorie: (jeu: JeuVideo) => string) {
 
 const jeuxParGenre = computed(() => compterPar((jeu) => jeu.genre))
 const jeuxParPlateforme = computed(() => compterPar((jeu) => jeu.plateforme))
+const jeuxParCondition = computed(() => compterPar((jeu) => jeu.condition))
 </script>
 
 <template>
@@ -31,6 +32,11 @@ const jeuxParPlateforme = computed(() => compterPar((jeu) => jeu.plateforme))
     <article class="repartition__panel">
       <h2 class="repartition__title">Répartition par plateforme</h2>
       <Chart :data="jeuxParPlateforme" />
+    </article>
+
+    <article class="repartition__panel">
+      <h2 class="repartition__title">Répartition par condition</h2>
+      <Chart :data="jeuxParCondition" />
     </article>
   </section>
 </template>
@@ -55,7 +61,8 @@ const jeuxParPlateforme = computed(() => compterPar((jeu) => jeu.plateforme))
 .repartition__title {
   margin: 0 0 1rem;
   color: var(--item-niveau-1);
-  font-size: 1.25rem;
+  font-size: var(--font-pixel-size);
+  font-family: var(--font-pixel);
   text-align: center;
 }
 

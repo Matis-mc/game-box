@@ -80,7 +80,8 @@ const formattedDate = computed(() => {
 <style scoped>
 .jeu-video-card {
   width: 100%;
-  max-height: 85vh;
+  height: 100%;
+  max-height: 100%;
   overflow-y: auto;
   padding: 18px;
   border: 5px solid var(--item-niveau-2);
@@ -110,7 +111,10 @@ const formattedDate = computed(() => {
   padding-bottom: 12px;
   border-bottom: 2px solid var(--item-niveau-2);
   color: var(--item-niveau-1);
+  font-family: var(--font-pixel);
+  font-size: var(--font-pixel-size);
   text-align: center;
+  text-transform: uppercase;
   overflow-wrap: anywhere;
 }
 

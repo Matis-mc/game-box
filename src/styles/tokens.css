@@ -1,4 +1,8 @@
 :root {
+  --font-default: Ubuntu, sans-serif;
+  --font-pixel: "Archivo Black", sans-serif;
+  --font-pixel-size: 1rem;
+
   color-scheme: light;
 
   /* Marque */

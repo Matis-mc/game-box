@@ -141,6 +141,8 @@ onBeforeUnmount(() => {
   margin: 0;
   padding: 0;
   list-style: none;
+  font-family: var(--font-pixel);
+  font-size: var(--font-pixel-size);
 }
 
 .chart__legend-item {

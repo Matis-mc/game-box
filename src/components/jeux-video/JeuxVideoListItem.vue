@@ -74,6 +74,7 @@ h3, p {
 .titre-div{
   display: flex;
   align-items: center;
+  min-width: 0;
 }
 
 .genre-div{
@@ -113,8 +114,14 @@ h3, p {
 
 
 .titre {
-  font-size: 1.2rem;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-size: var(--font-pixel-size);
   font-weight: bold;
+  font-family: var(--font-pixel);
 }
 
 </style>

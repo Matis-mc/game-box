@@ -9,13 +9,22 @@
         />
         <TriJeuxVideo :games="filteredGames" @sorted="sortedGames = $event" />
     </div>
-    <div class="jeux-video-list">
+    <div class="jeux-video-list-items">
         <JeuxVideoListItem
         v-for="jeuVideo in sortedGames"
         :key="jeuVideo.id"
         :jeuVideo="jeuVideo"
         @select="emit('select-game', $event)"
         />
+    </div>
+    <div class="jeux-video-cards">
+        <div
+        v-for="jeuVideo in sortedGames"
+        :key="jeuVideo.id"
+        class="jeu-video-card-container"
+        >
+            <JeuVideoCard :jeu-video="jeuVideo" />
+        </div>
     </div>
     <div v-if="jeuVideoStore.games.length === 0">
         <p>Aucun jeu vidéo trouvé.</p>
@@ -27,6 +36,7 @@
 import { useJeuVideoStore } from '@/stores/jeuVideoStore.ts';
 import { computed, ref } from 'vue';
 import JeuxVideoListItem from './JeuxVideoListItem.vue' 
+import JeuVideoCard from './JeuVideoCard.vue'
 import TriJeuxVideo from './TriJeuxVideo.vue'
 import FilterSelect from '@/components/ui/FilterSelect.vue'
 import type { JeuVideo } from '@/model/JeuVideo'
@@ -35,7 +45,7 @@ const jeuVideoStore = useJeuVideoStore();
 const filteredGames = ref<JeuVideo[]>([]);
 const sortedGames = ref<JeuVideo[]>([]);
 const platformOptions = computed(() => [
-    { label: 'Toutes les plateformes', value: '' },
+    { label: 'Toutes', value: '' },
     ...Array.from(new Set(jeuVideoStore.games.map((game) => game.plateforme)))
         .sort((first, second) => first.localeCompare(second, 'fr', { sensitivity: 'base' }))
         .map((platform) => ({ label: platform, value: platform }))
@@ -71,7 +81,7 @@ const emit = defineEmits<{
 }
 
 @media (max-width: 700px) {
-  .jeux-video-list {
+  .jeux-video-list-items {
     display: flex;
     flex-direction: column;
     margin: 8px;
@@ -79,15 +89,37 @@ const emit = defineEmits<{
     background-color: var(--surface-niveau-2);
     box-shadow : var(--box-shadow)
   }
+
+  .jeux-video-cards {
+    display: none;
+  }
 }
 
 @media (min-width: 701px) {
-  .jeux-video-list {
-    width: 100%;
-    align-content: space-around;
-    display: flex;
-    flex-wrap: wrap;
+  .jeux-video-list-items {
+    display: none;
+  }
+
+  .jeux-video-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+    gap: 16px;
     padding: 8px;
+  }
+
+  .jeu-video-card-container {
+    display: grid;
+    min-width: 0;
+    min-height: 0;
+    aspect-ratio: 3 / 4;
+  }
+
+  .jeu-video-card-container :deep(.jeu-video-card) {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
+    box-sizing: border-box;
   }
 }
 </style>

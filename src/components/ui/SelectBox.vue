@@ -43,6 +43,8 @@ const id = useId()
   width: 100%;
   padding: 10px;
   border-radius: 12px;
+  font-family: var(--font-pixel);
+  font-size: var(--font-pixel-size);
 }
 
 select {
