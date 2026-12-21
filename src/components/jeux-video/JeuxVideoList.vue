@@ -11,22 +11,23 @@
     </div>
     <div class="jeux-video-list-items">
         <JeuxVideoListItem
-        v-for="jeuVideo in sortedGames"
+        v-for="jeuVideo in visibleGames"
         :key="jeuVideo.id ?? `${jeuVideo.titre}-${jeuVideo.plateforme}-${jeuVideo.dateAjout}`"
         :jeuVideo="jeuVideo"
         @select="emit('select-game', $event)"
+        @delete="handleDelete"
         />
     </div>
     <div class="jeux-video-cards">
         <div
-        v-for="jeuVideo in sortedGames"
+        v-for="jeuVideo in visibleGames"
         :key="jeuVideo.id ?? `${jeuVideo.titre}-${jeuVideo.plateforme}-${jeuVideo.dateAjout}`"
         class="jeu-video-card-container"
         >
             <JeuVideoCard :jeu-video="jeuVideo" />
         </div>
     </div>
-    <div v-if="jeuVideoStore.games.length === 0">
+    <div v-if="visibleGames.length === 0">
         <p>Aucun jeu vidéo trouvé.</p>
     </div>
 </template>
@@ -44,12 +45,17 @@ import type { JeuVideo } from '@/model/JeuVideo'
 const jeuVideoStore = useJeuVideoStore();
 const filteredGames = ref<JeuVideo[]>([]);
 const sortedGames = ref<JeuVideo[]>([]);
+const visibleGames = computed(() => sortedGames.value.filter((game) => !game.deleted));
 const platformOptions = computed(() => [
     { label: 'Toutes', value: '' },
-    ...Array.from(new Set(jeuVideoStore.games.map((game) => game.plateforme)))
+    ...Array.from(new Set(visibleGames.value.map((game) => game.plateforme)))
         .sort((first, second) => first.localeCompare(second, 'fr', { sensitivity: 'base' }))
         .map((platform) => ({ label: platform, value: platform }))
 ]);
+
+async function handleDelete(game: JeuVideo) {
+    await jeuVideoStore.deleteGame(game)
+}
 
 function filterByPlatform(game: JeuVideo, platform: string): boolean {
     return game.plateforme === platform;

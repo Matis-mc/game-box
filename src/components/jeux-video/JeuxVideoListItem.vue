@@ -1,13 +1,20 @@
-<template >
+<template>
+  <div class="jeux-video-list-item-wrapper" @contextmenu.prevent>
     <div
       class="jeux-video-list-item"
       role="button"
       tabindex="0"
       :aria-label="`Afficher la fiche de ${jeuVideo.titre}`"
       aria-haspopup="dialog"
-      @click="openDetails"
+      @click="handleClick"
+      @pointerdown="startLongPress"
+      @pointerup="clearLongPress"
+      @pointerleave="clearLongPress"
+      @pointercancel="clearLongPress"
       @keydown.enter="openDetails"
       @keydown.space.prevent="openDetails"
+      @keydown.delete.prevent="showDeleteOption = true"
+      @keydown.esc="showDeleteOption = false"
     >
         <div class="genre-div">
           <EnumItem :enumValue="jeuVideo.genre" :display="false"/>
@@ -29,12 +36,23 @@
         </div>
         <p v-if="jeuVideo.description">Description: {{ jeuVideo.description }}</p>
     </div>
+    <button
+      v-if="showDeleteOption"
+      ref="deleteButton"
+      class="delete-button"
+      type="button"
+      :aria-label="`Supprimer ${jeuVideo.titre}`"
+      @click.stop="deleteGame"
+    >
+      Supprimer
+    </button>
+  </div>
 </template>
 
 <script setup lang="ts">
 import type { JeuVideo } from '@/model/JeuVideo.ts'
 import EnumItem from '@/components/ui/EnumItem.vue'
-import { computed } from 'vue';
+import { computed, nextTick, onUnmounted, ref } from 'vue';
 
 const props = defineProps<{
   jeuVideo: JeuVideo
@@ -42,28 +60,86 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   select: [jeuVideo: JeuVideo]
+  delete: [jeuVideo: JeuVideo]
 }>()
+
+const showDeleteOption = ref(false)
+const deleteButton = ref<HTMLButtonElement | null>(null)
+let longPressTimer: ReturnType<typeof setTimeout> | null = null
+let suppressNextClick = false
 
 const isComplet = computed(() => {
   return props.jeuVideo.complet === 'Complet';
 });
 
+function startLongPress(event: PointerEvent) {
+  if (event.pointerType === 'mouse' && event.button !== 0) {
+    return
+  }
+
+  clearLongPress()
+  suppressNextClick = false
+  longPressTimer = setTimeout(() => {
+    showDeleteOption.value = true
+    suppressNextClick = true
+    void nextTick(() => deleteButton.value?.focus())
+  }, 600)
+}
+
+function clearLongPress() {
+  if (longPressTimer !== null) {
+    clearTimeout(longPressTimer)
+    longPressTimer = null
+  }
+}
+
+function handleClick() {
+  if (suppressNextClick) {
+    suppressNextClick = false
+    return
+  }
+
+  openDetails()
+}
+
 function openDetails() {
   emit('select', props.jeuVideo)
 }
 
+function deleteGame() {
+  showDeleteOption.value = false
+  emit('delete', props.jeuVideo)
+}
+
+onUnmounted(clearLongPress)
+
 </script>
 
-<style scoped>  
+<style scoped>
+.jeux-video-list-item-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
 
 .jeux-video-list-item {
   display: flex;
   flex-direction: row;
+  flex: 1;
   width: 100%;
   box-sizing: border-box;
   padding:8px 16px;
   background-color: var(--surface-niveau-2);
   border-radius: 12px;
+  cursor: pointer;
+}
+
+.delete-button {
+  border: 0;
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--surface-niveau-1);
+  color: var(--item-niveau-1);
   cursor: pointer;
 }
 

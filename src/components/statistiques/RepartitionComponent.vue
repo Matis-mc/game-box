@@ -9,7 +9,7 @@ const jeuVideoStore = useJeuVideoStore()
 function compterPar(categorie: (jeu: JeuVideo) => string) {
   const repartition = new Map<string, number>()
 
-  for (const jeu of jeuVideoStore.games) {
+  for (const jeu of jeuVideoStore.games.filter((game) => !game.deleted)) {
     const valeur = categorie(jeu)
     repartition.set(valeur, (repartition.get(valeur) ?? 0) + 1)
   }

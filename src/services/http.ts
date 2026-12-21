@@ -53,9 +53,13 @@ async loginUser(username: String, password: String) {
 
   async syncVideoGame(games: JeuVideo[]){
       const userId = this.currentUserId();
-      let createdGames = this.getCreatedGame(games);
-      let updatedGames = this.getUpdatedGame(games);
+      const deletedGames = this.getDeletedGame(games);
+      const createdGames = this.getCreatedGame(games);
+      const updatedGames = this.getUpdatedGame(games);
       try {
+        if (deletedGames.length > 0) {
+          await this.deleteGame(deletedGames);
+        }
         if (createdGames.length > 0) {
           await axios.post(VITE_API_URL + "/games/" + userId, createdGames);
         }
@@ -73,6 +77,20 @@ async loginUser(username: String, password: String) {
       }
 
       return this.fetchVideoGame();
+  }
+
+  async deleteGame(games: JeuVideo[]) {
+    const userId = this.currentUserId();
+    try {
+      await axios.post(VITE_API_URL + "/games/deleted/" + userId, games);
+      games.forEach(game => game.sync = true);
+    } catch (error) {
+      console.error('Erreur lors de la suppression des jeux vidéo:', error);
+      if (error instanceof Error) {
+        throw error;
+      }
+      throw new Error('Erreur inconnue lors de la suppression des jeux vidéo');
+    }
   }
 
   async fetchVideoGame(): Promise<JeuVideo[]> {
@@ -105,11 +123,15 @@ async loginUser(username: String, password: String) {
   }
 
   getCreatedGame(games: JeuVideo[]){
-    return games.filter(game => !game.sync && !game.id);
+    return games.filter(game => !game.deleted && !game.sync && !game.id);
   }
 
   getUpdatedGame(games: JeuVideo[]){
-    return games.filter(game => !game.sync && game.id);
+    return games.filter(game => !game.deleted && !game.sync && game.id);
+  }
+
+  getDeletedGame(games: JeuVideo[]){
+    return games.filter(game => game.deleted && !game.sync);
   }
 
   getUserDataFromToken(token : string){

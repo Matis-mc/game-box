@@ -6,6 +6,7 @@
                 <JeuxVideoListItem
                     :jeuVideo="jeu"
                     @select="emit('select-game', $event)"
+                    @delete="handleDelete"
                 />
             </div>
         </div>
@@ -27,12 +28,16 @@ const emit = defineEmits<{
 
 const searchQuery = defineModel<string>({ default: '' })
 
+async function handleDelete(game: JeuVideo) {
+    await jeuVideoStore.deleteGame(game)
+}
+
 const filteredJeux = computed(() => {
     if (!searchQuery.value || searchQuery.value.length < 3) {
         return [];
     }
     return jeuVideoStore.games.filter(jeu => 
-        jeu.titre.toLowerCase().includes(searchQuery.value.toLowerCase())
+        !jeu.deleted && jeu.titre.toLowerCase().includes(searchQuery.value.toLowerCase())
     )
 })
 

@@ -55,6 +55,13 @@ export const useJeuVideoStore = defineStore('jeuxVideos', () => {
     localStorage.setItem(GAME_STORAGE_KEY, JSON.stringify(games.value));
   }
 
-  return { saveGame, syncGame, isSync, games};
+  async function deleteGame(game: JeuVideo) {
+    game.deleted = true
+    game.sync = false
+    localStorage.setItem(GAME_STORAGE_KEY, JSON.stringify(games.value))
+    await syncGame()
+  }
+
+  return { saveGame, deleteGame, syncGame, isSync, games};
 
 });
