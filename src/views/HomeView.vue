@@ -6,6 +6,7 @@ import SearchJeuxVideo from '@/components/jeux-video/SearchJeuxVideo.vue'
 import CardModal from '@/components/ui/CardModal.vue'
 import JeuVideoCard from '@/components/jeux-video/JeuVideoCard.vue'
 import AppHeader from '@/components/header/AppHeader.vue'
+import ServerStatusIndicator from '@/components/ui/ServerStatusIndicator.vue'
 import type { JeuVideo } from '@/model/JeuVideo'
 
 type ModalContent = 'creation' | 'game' | null
@@ -39,7 +40,10 @@ function openGameCard(game: JeuVideo) {
   <main class="page">
     <AppHeader />
 
-    <SearchJeuxVideo class="search-div" @select-game="openGameCard" />
+    <div class="search-div">
+      <SearchJeuxVideo class="search-input" @select-game="openGameCard" />
+      <ServerStatusIndicator class="connection-indicator" />
+    </div>
 
     <CardModal v-model:open="isModalOpen">
       <JeuxVideoCreationForm
@@ -94,11 +98,13 @@ function openGameCard(game: JeuVideo) {
 @media (max-width: 700px) {
   .search-div {
     position: fixed;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    left: 0;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
+    align-items: center;
     margin-top: 15%;
-    padding: 0 0 10px 10px;
+    padding: 0 0 10px;
     z-index: 100;
   }
 }
@@ -106,13 +112,25 @@ function openGameCard(game: JeuVideo) {
 @media (min-width: 701px) {
   .search-div {
     position: fixed;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
+    left: 0;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
+    align-items: center;
     margin-top: 5%;
-    padding: 0 0 10px 10px;
+    padding: 0 0 10px;
     z-index: 100;
   }
+}
+
+.search-input {
+  grid-column: 2;
+  justify-self: center;
+}
+
+.connection-indicator {
+  grid-column: 3;
+  justify-self: center;
 }
 
 .jeux-video-list {

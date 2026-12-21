@@ -70,7 +70,7 @@ watch(sortedGames, (games) => {
 const triOptions = [
   { label: 'Alphabetique', value: TriJeuxVideo.ALPHABETIQUE },
   { label: 'Date d’ajout', value: TriJeuxVideo.DATE_AJOUT },
-  { label: 'Condition (ordre croissant)', value: TriJeuxVideo.CONDITION_ASCENDANT },
-  { label: 'Condition (ordre décroissant)', value: TriJeuxVideo.CONDITION_DESCENDANT }
+  { label: 'Condition (croissant)', value: TriJeuxVideo.CONDITION_ASCENDANT },
+  { label: 'Condition (décroissant)', value: TriJeuxVideo.CONDITION_DESCENDANT }
 ]
 </script>

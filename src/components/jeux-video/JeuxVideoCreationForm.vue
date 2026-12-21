@@ -47,7 +47,7 @@
         </button> 
         
         
-        </form>"
+        </form>
     
 </template>
 
@@ -103,7 +103,7 @@ function submitForm() {
   if (validateForm()) {
     // Logique pour soumettre le formulaire
     const jeuxVideo = new JeuVideo(
-      Date.now(), // Utilisation de l'horodatage comme identifiant unique
+      null,
       jeuxVideoForm.titre,
       jeuxVideoForm.plateforme,
       jeuxVideoForm.langue,
@@ -142,7 +142,7 @@ function resetForm() {
   padding: 16px;
   border-radius: 8px;
   background-color: var(--surface-niveau-2);
-  box-shadow: var(--box-shadow-spectacular);
+  box-shadow: var(--box-shadow);
   align-items: center;
 }
 

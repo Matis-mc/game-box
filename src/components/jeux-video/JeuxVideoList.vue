@@ -12,7 +12,7 @@
     <div class="jeux-video-list-items">
         <JeuxVideoListItem
         v-for="jeuVideo in sortedGames"
-        :key="jeuVideo.id"
+        :key="jeuVideo.id ?? `${jeuVideo.titre}-${jeuVideo.plateforme}-${jeuVideo.dateAjout}`"
         :jeuVideo="jeuVideo"
         @select="emit('select-game', $event)"
         />
@@ -20,7 +20,7 @@
     <div class="jeux-video-cards">
         <div
         v-for="jeuVideo in sortedGames"
-        :key="jeuVideo.id"
+        :key="jeuVideo.id ?? `${jeuVideo.titre}-${jeuVideo.plateforme}-${jeuVideo.dateAjout}`"
         class="jeu-video-card-container"
         >
             <JeuVideoCard :jeu-video="jeuVideo" />

@@ -2,7 +2,7 @@
     <div class="search-area">
         <SearchBar v-model="searchQuery" placeholder="Rechercher un jeu vidéo..." />
         <div class="resulat-list">
-            <div class="result-item" v-for="jeu in filteredJeux" :key="jeu.id">
+            <div class="result-item" v-for="jeu in filteredJeux" :key="jeu.id ?? `${jeu.titre}-${jeu.plateforme}-${jeu.dateAjout}`">
                 <JeuxVideoListItem
                     :jeuVideo="jeu"
                     @select="emit('select-game', $event)"

@@ -4,28 +4,43 @@ import { httpService } from "@/services/http";
 import { defineStore } from "pinia"
 import { ref } from "vue"
 
+function parseStoredGames(serializedGames: string | null): JeuVideo[] {
+  if (!serializedGames) {
+    return []
+  }
+
+  try {
+    const parsedGames: unknown = JSON.parse(serializedGames)
+    if (!Array.isArray(parsedGames)) {
+      console.warn('Les jeux sauvegardés ne sont pas un tableau. La collection sera vide.')
+      return []
+    }
+
+    return parsedGames as JeuVideo[]
+  } catch (error) {
+    console.warn('Impossible de lire les jeux sauvegardés. La collection sera vide.', error)
+    return []
+  }
+}
+
 export const useJeuVideoStore = defineStore('jeuxVideos', () => {
   
   const isSync = ref<Boolean>(false);  
   const games = ref<JeuVideo[]>([]);
   
-  loadGames(); // On charge immédiatement les jeux en local, sans attendre le retour du serveur.
+  games.value = loadGames(); // On charge immédiatement les jeux en local, sans attendre le retour du serveur.
   syncGame(); // On lance en fond un sync avec le serveur
   
   
-  function loadGames(){
-    const loadedGames = localStorage.getItem(GAME_STORAGE_KEY)
-    if (loadedGames) {
-      games.value = JSON.parse(loadedGames) as JeuVideo[]
-    } else {
-      games.value = []
-    }
+  function loadGames(): JeuVideo[] {
+    return parseStoredGames(localStorage.getItem(GAME_STORAGE_KEY))
   }
 
   async function syncGame() {
     console.log("Sync Game");
-    isSync.value = true;
     await httpService.syncVideoGame(games.value).then((response) => {
+      isSync.value = true;
+      console.log("Is sync = true");
       if(response != null){
         const gamesData = response as JeuVideo[]
         games.value = gamesData

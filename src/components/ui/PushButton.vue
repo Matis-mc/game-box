@@ -40,13 +40,9 @@ const emit = defineEmits(['click'])
   color: var(--color-on-primary);
 }
 
-.push-btn:hover  { background: var(--color-primary-hover); }
-
 .push-btn--active {
   background: var(--item-niveau-2);
   color: var(--color-on-primary);
   font-weight: 600;
 }
-.push-btn--active:hover { background: var(--color-primary-hover); }
-
 </style>

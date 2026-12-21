@@ -1,5 +1,5 @@
 import { AUTH_STORAGE_KEY, VITE_API_URL } from '@/config'
-import type { JeuVideo } from '@/model/JeuVideo'
+import { JeuVideo } from '@/model/JeuVideo'
 import type { User } from '@/stores/auth'
 import axios from 'axios'
 import { jwtDecode } from 'jwt-decode'
@@ -63,7 +63,7 @@ async loginUser(username: String, password: String) {
           await axios.put(VITE_API_URL + "/games/" + userId, updatedGames);
         }
         // Marquer les jeux comme synchronisés après la synchronisation réussie
-        [...createdGames, ...updatedGames].forEach(game => game.setSync(true));
+        [...createdGames, ...updatedGames].forEach(game => game.sync = true);
       } catch (error) {
         console.error('Erreur lors de la synchronisation des jeux vidéo:', error);
         if (error instanceof Error) {
@@ -75,11 +75,26 @@ async loginUser(username: String, password: String) {
       return this.fetchVideoGame();
   }
 
-  async fetchVideoGame() {
+  async fetchVideoGame(): Promise<JeuVideo[]> {
     const userId = this.currentUserId();
     try {
-      const response = await axios.get(VITE_API_URL + "/games/" + userId);
-      return response.data as JeuVideo[];
+      const response = await axios.get<JeuVideo[]>(VITE_API_URL + "/games/user/" + userId);
+      if (!Array.isArray(response.data)) {
+        throw new TypeError('La réponse de l’API doit être un tableau de jeux vidéo')
+      }
+
+      return response.data.map((game) => new JeuVideo(
+        game._id ?? game.id,
+        game.titre,
+        game.plateforme,
+        game.langue,
+        game.complet,
+        game.condition,
+        game.description,
+        game.genre,
+        new Date(game.dateAjout),
+        true
+      ));
     } catch (error) {
       console.error('Erreur lors de la récupération des jeux vidéo:', error);
       if (error instanceof Error) {

@@ -71,6 +71,7 @@ function restoreFocus() {
 }
 
 .card-modal-panel {
+  position: relative;
   display: flex;
   width: min(90vw, 480px);
   max-height: 90vh;
@@ -81,15 +82,18 @@ function restoreFocus() {
 }
 
 .close-btn {
-  align-self: flex-end;
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
   padding: 0;
+  margin: 15px;
   border: 0;
   background-color: transparent;
 }
 
 .close-btn img {
-  width: 24px;
-  height: 24px;
+  width: 12px;
+  height: 12px;
 }
 
 .card-modal-enter-active,

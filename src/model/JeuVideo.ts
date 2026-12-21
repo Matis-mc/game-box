@@ -4,7 +4,7 @@ import type { Condition } from "./enum/Condition";
 
 export class JeuVideo{
 
-    _id!: number;
+    _id: number | null;
     titre: string;
     plateforme: string;
     langue: string;
@@ -16,7 +16,7 @@ export class JeuVideo{
     sync: boolean = false; // Indique si le jeu a été synchronisé avec le serveur
     dateAjout: Date = new Date(); // Date d'ajout du jeu vidéo
 
-    public constructor(id: number, titre: string, plateforme: string, langue: string, complet: Completude, condition: Condition, description: string, genre: Genre, dateAjout: Date = new Date(), sync: boolean = false) {
+    public constructor(id: number | null, titre: string, plateforme: string, langue: string, complet: Completude, condition: Condition, description: string, genre: Genre, dateAjout: Date = new Date(), sync: boolean = false) {
         this._id = id;
         this.titre = titre;
         this.plateforme = plateforme;
@@ -29,7 +29,7 @@ export class JeuVideo{
         this.sync = sync;
     }
 
-    public get id(): number {
+    public get id(): number | null {
         return this._id;
     }
 
