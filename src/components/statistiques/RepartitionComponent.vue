@@ -53,16 +53,15 @@ const jeuxParCondition = computed(() => compterPar((jeu) => jeu.condition))
 .repartition__panel {
   min-width: 0;
   padding: 1.5rem;
-  border-radius: 0.75rem;
+  border-radius: 4px;
   background-color: var(--surface-niveau-2);
   box-shadow: var(--box-shadow);
 }
 
 .repartition__title {
   margin: 0 0 1rem;
-  color: var(--item-niveau-1);
-  font-size: var(--font-pixel-size);
-  font-family: var(--font-pixel);
+  font-size: var(--font-size-lg);
+  font-family: var(--videogame-label-font);
   text-align: center;
 }
 

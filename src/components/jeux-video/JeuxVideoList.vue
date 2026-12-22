@@ -9,6 +9,9 @@
         />
         <TriJeuxVideo :games="filteredGames" @sorted="sortedGames = $event" />
     </div>
+    <div v-if="visibleGames.length === 0">
+        <p class="empty-message">Aucun jeu vidéo trouvé.</p>
+    </div>
     <div class="jeux-video-list-items">
         <div class="etagere"></div>
       <JeuxVideoListItem
@@ -27,9 +30,6 @@
         >
             <JeuVideoCard :jeu-video="jeuVideo" />
         </div>
-    </div>
-    <div v-if="visibleGames.length === 0">
-        <p class="empty-message">Aucun jeu vidéo trouvé.</p>
     </div>
 </template>
 
@@ -78,6 +78,8 @@ const emit = defineEmits<{
 
 .empty-message {
   text-align: center;
+  font-family: var(--videogame-label-font);
+  color: var(--item-niveau-2);
 }
 
 .list-controls :deep(.filter-select),

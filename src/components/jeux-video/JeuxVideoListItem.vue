@@ -18,20 +18,18 @@
       @keydown.esc="showDeleteOption = false"
     >
         <div class="left-div">
-          <EnumItem :enumValue="jeuVideo.genre" :display="false"/>
+          <EnumItem :enumValue="jeuVideo.genre" :display="false" :size="2" />
         </div>
         <div class="central-div" >
             <h3 class="titre">{{ jeuVideo.titre }}</h3>
             <p class="plateforme">{{ Console.labelFor(jeuVideo.plateforme) }}</p>
+            <p v-if="!isComplet" class="complet">{{ jeuVideo.complet }}</p>
             <p v-if="jeuVideo.description">Description: {{ jeuVideo.description }}</p>
         </div>
         <div class="right-div">
-          <EnumItem class="langue" :enumValue="jeuVideo.langue" :display=false />
+          <EnumItem class="langue" :enumValue="jeuVideo.langue" :display=false :size="1" />
           <div class="condition-div">
-            <img :src="`/assets/icons/enum/${jeuVideo.condition.toLowerCase()}.png`" alt="Icon" class="condition-img" />
-          </div>
-          <div v-if="!isComplet" class = "deux-colonnes">
-            <p class="complet">{{ jeuVideo.complet }}</p>
+            <img :src="`/assets/icons/enum/${jeuVideo.condition.toLowerCase()}.svg`" alt="Icon" class="condition-img" />
           </div>
         </div>
     </div>
@@ -169,6 +167,8 @@ h3, p {
   display: flex;
   flex-direction: column;
   align-items: center;
+  padding-left:
+  5px;
 }
 
 .central-div{
@@ -176,6 +176,7 @@ h3, p {
   flex-direction: column;
   flex: 1;
   min-width: 0;
+  padding-left: 5px;
 }
 .right-div{
   display: flex;
@@ -204,7 +205,7 @@ h3, p {
   font-family: var(--videogame-title-font);
 }
 
-.plateforme {
+.plateforme, .complet {
   font-size: var(--font-size-sm);
   font-weight: bold;
   font-family: var(--videogame-label-font);

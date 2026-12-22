@@ -71,10 +71,8 @@ const formattedDate = computed(() => {
   max-height: 100%;
   overflow-y: auto;
   padding: 18px;
-  border: 5px solid var(--item-niveau-2);
-  border-radius: 4px;
-  background-color: var(--surface-niveau-1-dark);
-  box-shadow: var(--box-shadow-spectacular);
+  border-radius: 2px;
+  background-color: var(--item-niveau-3);
   font-family: var(--videogame-label-font);
 }
 
@@ -85,7 +83,7 @@ const formattedDate = computed(() => {
   justify-content: center;
   border: 2px solid var(--surface-niveau-1-dark);
   border-radius: 4px;
-  background-color: var(--surface-niveau-2);
+  background-color: var(--gray-400);
 }
 
 .category-image {
@@ -97,7 +95,6 @@ const formattedDate = computed(() => {
 .card-title {
   margin: 14px 0;
   padding-bottom: 12px;
-  border-bottom: 2px solid var(--item-niveau-2);
   color: var(--surface-niveau-2);
   font-family: var(--videogame-title-font);
   font-size: var(--font-size-xl);
@@ -116,13 +113,13 @@ const formattedDate = computed(() => {
 .property {
   min-width: 0;
   padding: 8px;
-  border-radius: 8px;
-  background-color: var(--surface-niveau-2);
+  border-radius: 2px;
+  background-color: var(--gray-400);
   overflow-wrap: anywhere;
+  border: var(--border);
 }
 
 .property dt {
-  color: var(--item-niveau-1);
   font-weight: 700;
 }
 

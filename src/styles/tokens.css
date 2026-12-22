@@ -9,6 +9,8 @@
   --font-size-lg: 1.25rem;
   --font-size-xl: 1.5rem;
   --font-pixel-size: var(--font-size-md);
+  --enum-icon-size-1: 1.5rem;
+  --enum-icon-size-2: 3rem;
 
   color-scheme: light;
 
@@ -85,4 +87,5 @@
   rgba(255, 185, 0, 0.08) 25px 25px;
 
   --border: 2px solid #061512;
+  --item-niveau-3:(#4f5151);
 }

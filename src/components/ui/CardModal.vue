@@ -73,11 +73,13 @@ function restoreFocus() {
   position: relative;
   display: flex;
   width: min(90vw, 480px);
-  max-height: 90vh;
+  max-height: 80vh;
   flex-direction: column;
   overflow-y: auto;
-  border-radius: 12px;
+  border-radius: 4px;
   border: var(--border);
+  background-color: var(--gray-500);
+  box-shadow: var(--box-shadow);
 }
 
 .close-btn {
