@@ -61,10 +61,10 @@ async loginUser(username: String, password: String) {
           await this.deleteGame(deletedGames);
         }
         if (createdGames.length > 0) {
-          await axios.post(VITE_API_URL + "/games/" + userId, createdGames);
+          await axios.post(VITE_API_URL + "/api/games/" + userId, createdGames);
         }
         if (updatedGames.length > 0) {
-          await axios.put(VITE_API_URL + "/games/" + userId, updatedGames);
+          await axios.put(VITE_API_URL + "/api/games/" + userId, updatedGames);
         }
         // Marquer les jeux comme synchronisés après la synchronisation réussie
         [...createdGames, ...updatedGames].forEach(game => game.sync = true);
@@ -85,7 +85,7 @@ async loginUser(username: String, password: String) {
       games.forEach(async game => 
         { 
           if(game.id) {
-            await axios.delete(VITE_API_URL + "/games/" + game.id + "/" + userId);
+            await axios.delete(VITE_API_URL + "/api/games/" + game.id + "/" + userId);
           }
           game.sync = true
         });
@@ -101,7 +101,7 @@ async loginUser(username: String, password: String) {
   async fetchVideoGame(): Promise<JeuVideo[]> {
     const userId = this.currentUserId();
     try {
-      const response = await axios.get<JeuVideo[]>(VITE_API_URL + "/games/user/" + userId);
+      const response = await axios.get<JeuVideo[]>(VITE_API_URL + "/api/games/user/" + userId);
       if (!Array.isArray(response.data)) {
         throw new TypeError('La réponse de l’API doit être un tableau de jeux vidéo')
       }
