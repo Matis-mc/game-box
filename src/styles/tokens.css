@@ -29,6 +29,7 @@
 
   /* Textes */
   --color-text:             var(--gray-900);
+  --color-search-text:      var(--black);
   --color-text-muted:       var(--gray-500);
   --color-text-disabled:    var(--gray-400);
   --color-text-link:        var(--blue-600);

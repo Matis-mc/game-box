@@ -45,7 +45,7 @@ input {
   border: none;
   background: transparent;
   outline: none;
-  color: var(--item-niveau-1);
+  color: var(--color-search-text);
 }
 
 </style>
