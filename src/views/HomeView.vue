@@ -103,8 +103,8 @@ function openGameCard(game: JeuVideo) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) max-content;
     align-items: center;
-    margin-top: 15%;
-    z-index: 100;
+    margin-top: 20%;
+    z-index: 1000;
     gap: 8px;
   }
 }
@@ -170,6 +170,7 @@ function openGameCard(game: JeuVideo) {
   padding:0;
   width: 100%;
   height: 100%;
+  margin-top: 35%;
   margin-bottom: 100px;
 }
 

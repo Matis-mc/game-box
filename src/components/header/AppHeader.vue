@@ -12,7 +12,7 @@
   margin-top: 3px;
   width: 100%;
   height: 10%;
-  z-index: 1000;
+  z-index: 999;
 }
 
 .app-header img {
