@@ -144,8 +144,8 @@ function resetForm() {
 .jv-form {
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  padding: 16px;
+  gap: 2px;
+  padding-inline: 16px;
   border-radius: 8px;
   background-color: var(--surface-niveau-1);
   box-shadow: var(--box-shadow);
@@ -157,9 +157,9 @@ function resetForm() {
 .form-group {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
   width: 100%;
-  padding-top: 5px;
+  padding-top: 2px;
 }
 
 

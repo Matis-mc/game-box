@@ -3,7 +3,7 @@
     <Transition name="card-modal" @after-leave="restoreFocus">
       <div
         v-if="open"
-        class="card-modal-overlay"
+        class="screen-overlay card-modal-overlay"
         @click.self="closeModal"
         @keydown.esc.window="closeModal"
       >
@@ -58,15 +58,9 @@ function restoreFocus() {
 
 <style scoped>
 .card-modal-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 1100;
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--color-overlay);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
 }
 
 .card-modal-panel {
@@ -84,17 +78,18 @@ function restoreFocus() {
 
 .close-btn {
   position: absolute;
-  top: 1rem;
-  right: 2rem;
+  top: 0.5rem;
+  right: 0.5rem;
   padding: 0;
-  margin: 15px;
+  margin: 0;
   border: 0;
   background-color: transparent;
+  z-index: 1;
 }
 
 .close-btn img {
-  width: 12px;
-  height: 12px;
+  width: var(--font-size-md);
+  height: var(--font-size-md);
 }
 
 .card-modal-enter-active,

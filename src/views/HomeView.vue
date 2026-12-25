@@ -13,6 +13,8 @@ type ModalContent = 'creation' | 'game' | null
 
 const activeModal = ref<ModalContent>(null)
 const selectedGame = ref<JeuVideo | null>(null)
+const searchQuery = ref('')
+const hasSearchSuggestions = ref(false)
 const isModalOpen = computed({
   get: () => activeModal.value !== null,
   set: (isOpen) => {
@@ -21,8 +23,14 @@ const isModalOpen = computed({
 })
 
 function openCreationForm() {
+  closeSearchSuggestions()
   selectedGame.value = null
   activeModal.value = 'creation'
+}
+
+function closeSearchSuggestions() {
+  searchQuery.value = ''
+  hasSearchSuggestions.value = false
 }
 
 function closeCreationForm() {
@@ -30,6 +38,7 @@ function closeCreationForm() {
 }
 
 function openGameCard(game: JeuVideo) {
+  closeSearchSuggestions()
   selectedGame.value = game
   activeModal.value = 'game'
 }
@@ -37,11 +46,25 @@ function openGameCard(game: JeuVideo) {
 </script>
 
 <template>
-  <main class="page">
+  <main class="page" @keydown.esc="closeSearchSuggestions">
     <AppHeader />
 
-    <div class="search-div">
-      <SearchJeuxVideo class="search-input" @select-game="openGameCard" />
+    <div
+      v-if="hasSearchSuggestions"
+      class="screen-overlay"
+      @click="closeSearchSuggestions"
+    />
+
+    <div
+      class="search-div"
+      :class="{ 'search-div--suggestions-open': hasSearchSuggestions }"
+    >
+      <SearchJeuxVideo
+        v-model="searchQuery"
+        class="search-input"
+        @select-game="openGameCard"
+        @suggestions-change="hasSearchSuggestions = $event"
+      />
       <ServerStatusIndicator class="connection-indicator" />
     </div>
 
@@ -126,6 +149,10 @@ function openGameCard(game: JeuVideo) {
   box-sizing: border-box;
   width: 100%;
   padding-inline: 16px;
+}
+
+.search-div--suggestions-open {
+  z-index: 1300;
 }
 
 .search-input {

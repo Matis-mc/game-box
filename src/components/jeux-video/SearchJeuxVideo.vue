@@ -15,7 +15,7 @@
 </template>
 <script setup lang="ts">
 import { useJeuVideoStore } from '@/stores/jeuVideoStore';
-import { computed } from 'vue';
+import { computed, watch } from 'vue';
 import SearchBar from '@/components/ui/SearchBar.vue';
 import JeuxVideoListItem from './JeuxVideoListItem.vue';
 import type { JeuVideo } from '@/model/JeuVideo'
@@ -24,6 +24,7 @@ import type { JeuVideo } from '@/model/JeuVideo'
 const jeuVideoStore = useJeuVideoStore();
 const emit = defineEmits<{
     'select-game': [game: JeuVideo]
+    'suggestions-change': [hasSuggestions: boolean]
 }>()
 
 const searchQuery = defineModel<string>({ default: '' })
@@ -40,6 +41,10 @@ const filteredJeux = computed(() => {
         !jeu.deleted && jeu.titre.toLowerCase().includes(searchQuery.value.toLowerCase())
     )
 })
+
+watch(filteredJeux, (games) => {
+    emit('suggestions-change', games.length > 0)
+}, { immediate: true })
 
 
 </script>
